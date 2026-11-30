@@ -1,10 +1,10 @@
 event,count,marked_key_event
-page_view,12784,yes
-session_start,10006,yes
-first_visit,8912,yes
-click,7542,yes
-user_engagement,4710,yes
-scroll,1493,yes
-form_start,14,yes
+page_view,15223,yes
+session_start,12615,yes
+first_visit,11890,yes
+click,4267,yes
+user_engagement,4170,yes
+scroll,1064,yes
+form_start,6,yes
 video_start,2,no
 video_progress,1,no
