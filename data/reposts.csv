@@ -40,13 +40,73 @@ post_id,post_date,name,headline,profile_url,kind,when,followers,followers_read,r
 7524497845094096897,2026-11-06,DIRECTV Advertising,,https://www.linkedin.com/company/directvadvertising/,plain,2026-11-06,4000,2026-11-16,0,0,0,2026-11-16
 7524497845094096897,2026-11-06,Disney Advertising,,https://www.linkedin.com/showcase/disney-advertising/,words,2026-11-06,54314,2026-11-16,18,0,2,2026-11-16
 7524531950510862336,2026-11-06,Amanda Turnbull,"Marketing Leader, Brand & Content Strategy",https://www.linkedin.com/in/theamandaturnbull/,words,2026-11-06,2005,2026-11-16,22,2,0,2026-11-16
-7525566969409081344,2026-11-09,Kerry Flynn,Media Reporter at Axios,https://www.linkedin.com/in/kerrymflynn/,words,2026-11-09,14371,2026-11-16,85,11,1,2026-11-16
-7525647197036535809,2026-11-09,Publicis Media,,https://www.linkedin.com/company/publicismedia/,plain,2026-11-10,490000,2026-11-16,0,0,0,2026-11-16
-7525773328465432576,2026-11-10,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-11,202,2026-11-16,0,0,0,2026-11-16
-7526038841460150272,2026-11-10,Eric Schwartz,Consumer Products Leader,https://www.linkedin.com/in/ericsschwartz/,words,2026-11-12,5448,2026-11-16,1,2,0,2026-11-16
-7526038841460150272,2026-11-10,The Clorox Company,,https://www.linkedin.com/company/the-clorox-company/,words,2026-11-13,413894,2026-11-16,39,0,3,2026-11-16
-7526397164281970688,2026-11-11,Diego Ricchiuti,,https://www.linkedin.com/in/diegoricchiuti/,plain,2026-11-12,4740,2026-11-16,0,0,0,2026-11-16
-7526414636406001665,2026-11-11,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-16,202,2026-11-16,0,0,0,2026-11-16
-7526421613681168384,2026-11-11,Kevin Koons,"Marketing & Advertising Leader, Streaming & Entertainment",https://www.linkedin.com/in/kevin-koons-5350944/,words,2026-11-12,805,2026-11-16,12,0,0,2026-11-16
-7526767357978058753,2026-11-12,Jonathan Sanchez,,https://www.linkedin.com/in/jonathanleesanchez/,plain,2026-11-13,10159,2026-11-16,0,0,0,2026-11-16
-7526769511648350208,2026-11-12,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-16,202,2026-11-16,0,0,0,2026-11-16
+7525566969409081344,2026-11-09,Kerry Flynn,Media Reporter at Axios,https://www.linkedin.com/in/kerrymflynn/,words,2026-11-09,14371,2026-11-16,87,11,1,2026-12-01
+7525569053357199361,2026-11-09,Aatif Ali,,https://www.linkedin.com/in/aatif-ali-57b89633/,plain,2026-11-09,,,0,0,0,2026-12-01
+7525569053357199361,2026-11-09,Melissa Sheehy,,https://www.linkedin.com/in/melissasheehy/,plain,2026-11-10,2629,2026-12-01,0,0,0,2026-12-01
+7525569053357199361,2026-11-09,Rafa Bustamante,,https://www.linkedin.com/in/marketingrafaelbustamante/,plain,2026-11-13,,,0,0,0,2026-12-01
+7525569053357199361,2026-11-09,Ronen Benatar,,https://www.linkedin.com/in/ronen-benatar-8a21a454/,plain,2026-11-09,,,0,0,0,2026-12-01
+7525569053357199361,2026-11-09,Sara Spinosa,,https://www.linkedin.com/in/sara-spinosa/,plain,2026-11-09,,,0,0,0,2026-12-01
+7525569053357199361,2026-11-09,Sudharsan PS,,https://www.linkedin.com/in/sudharsanps/,plain,2026-11-09,,,0,0,0,2026-12-01
+7525569053357199361,2026-11-09,Vince Pai,President of Marketing at WPP Media,https://www.linkedin.com/in/vincepai/,words,2026-11-10,2154,2026-12-01,13,0,0,2026-12-01
+7525569053357199361,2026-11-09,ronen benatar,,https://www.linkedin.com/in/ronen-benatar-065846425/,plain,2026-11-09,,,0,0,0,2026-12-01
+7525641157792604160,2026-11-09,Emilie Carter,,https://www.linkedin.com/in/emilie-carter-24ba74a0/,plain,2026-11-09,,,0,0,0,2026-12-01
+7525641157792604160,2026-11-09,Jaime Levitt Corry,"Founder + CEO, JLevCo.",https://www.linkedin.com/in/jaimelevittcorry/,words,2026-11-10,2442,2026-12-01,9,0,0,2026-12-01
+7525647197036535809,2026-11-09,Publicis Media,,https://www.linkedin.com/company/publicismedia/,plain,2026-11-10,490000,2026-11-16,0,0,0,2026-12-01
+7525744335317909504,2026-11-10,Melissa Sheehy,Media and Marketing Capability Lead,https://www.linkedin.com/in/melissasheehy/,words,2026-11-10,2629,2026-12-01,25,0,0,2026-12-01
+7525744335317909504,2026-11-10,Nick Driver,,https://www.linkedin.com/in/nicholasjdriver/,plain,2026-11-11,,,0,0,0,2026-12-01
+7525744335317909504,2026-11-10,Sigal Gino,"Director, Engineering, Automation, AI",https://www.linkedin.com/in/sigalgino/,words,2026-11-10,2042,2026-12-01,1,0,0,2026-12-01
+7525773328465432576,2026-11-10,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-11,202,2026-11-16,0,0,0,2026-12-01
+7525966442538684417,2026-11-10,Rafa Bustamante,,https://www.linkedin.com/in/marketingrafaelbustamante/,plain,2026-11-10,,,0,0,0,2026-12-01
+7526038841460150272,2026-11-10,Eric Schwartz,Consumer Products Leader,https://www.linkedin.com/in/ericsschwartz/,words,2026-11-12,5448,2026-11-16,3,3,0,2026-12-01
+7526038841460150272,2026-11-10,The Clorox Company,,https://www.linkedin.com/company/the-clorox-company/,words,2026-11-13,416106,2026-12-01,62,0,3,2026-12-01
+7526397164281970688,2026-11-11,Diego Ricchiuti,,https://www.linkedin.com/in/diegoricchiuti/,plain,2026-11-12,4740,2026-11-16,0,0,0,2026-12-01
+7526414636406001665,2026-11-11,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-16,202,2026-11-16,0,0,0,2026-12-01
+7526421613681168384,2026-11-11,Giovanna Valentin,,https://www.linkedin.com/in/giovanna-valentin/,plain,2026-11-19,,,0,0,0,2026-12-01
+7526421613681168384,2026-11-11,Kevin Koons,"Marketing & Advertising Leader, Streaming",https://www.linkedin.com/in/kevin-koons-5350944/,words,2026-11-12,805,2026-11-16,13,0,0,2026-12-01
+7526767357978058753,2026-11-12,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-17,202,2026-11-16,0,0,0,2026-12-01
+7526767357978058753,2026-11-12,Jonathan Sanchez,,https://www.linkedin.com/in/jonathanleesanchez/,plain,2026-11-13,10159,2026-11-16,0,0,0,2026-12-01
+7526769511648350208,2026-11-12,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-16,202,2026-11-16,0,0,0,2026-12-01
+7526769865647505408,2026-11-12,DIRECTV Advertising,,https://www.linkedin.com/company/directvadvertising/,plain,2026-11-13,4000,2026-11-16,0,0,0,2026-12-01
+7527066580107546624,2026-11-13,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-16,202,2026-11-16,0,0,0,2026-12-01
+7527066580107546624,2026-11-13,Meghan B.,"Microsoft Copilot, Change Management Ex",https://www.linkedin.com/in/meghankbarnes/,words,2026-11-15,5192,2026-12-01,0,0,0,2026-12-01
+7527137861066706944,2026-11-13,Mike Dalton,,https://www.linkedin.com/in/mike-dalton-27527117/,plain,2026-11-13,,,0,0,0,2026-12-01
+7527973479535542273,2026-11-16,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-17,202,2026-11-16,0,0,0,2026-12-01
+7527973479535542273,2026-11-16,Greg Fasking,"SVP & CMO, U.S. Space & Rocket Center",https://www.linkedin.com/in/fasking/,words,2026-11-16,1386,2026-12-01,1,1,0,2026-12-01
+7527973479535542273,2026-11-16,Scott Holcomb,,https://www.linkedin.com/in/scottholcomb/,plain,2026-11-17,,,0,0,0,2026-12-01
+7527973479535542273,2026-11-16,U.S. Space & Rocket Center,,https://www.linkedin.com/company/u-s--space-&-rocket-center/,plain,2026-11-16,11630,2026-12-01,0,0,0,2026-12-01
+7527973479535542273,2026-11-16,Veronica Kanka,"Marketing Specialist, Social Media Strategy",https://www.linkedin.com/in/veronica-kanka/,words,2026-11-16,1331,2026-12-01,2,0,0,2026-12-01
+7528109625716563968,2026-11-16,Ian Smith,,https://www.linkedin.com/in/ipsmithuk/,plain,2026-11-17,,,0,0,0,2026-12-01
+7528109625716563968,2026-11-16,Initiative,,https://www.linkedin.com/company/initiative/,plain,2026-11-17,195140,2026-12-01,0,0,0,2026-12-01
+7528109625716563968,2026-11-16,Jennifer Hourigan,,https://www.linkedin.com/in/jennifer-hourigan/,plain,2026-11-18,1467,2026-12-01,0,0,0,2026-12-01
+7528109625716563968,2026-11-16,Omnicom Media,,https://www.linkedin.com/company/omnicommedia/,plain,2026-11-17,629854,2026-12-01,0,0,0,2026-12-01
+7528217140860985344,2026-11-16,Cinnamon Brunmier-Keller,,https://www.linkedin.com/in/cinnamonbee/,plain,2026-11-18,,,0,0,0,2026-12-01
+7528217140860985344,2026-11-16,Monique Moffo,,https://www.linkedin.com/in/monique-moffo-1952874/,plain,2026-11-18,,,0,0,0,2026-12-01
+7528217140860985344,2026-11-16,Ray Morgan,"Rocky Balboa, Invincible Film Crew",https://www.linkedin.com/in/ray-morgan-2825b0304/,words,2026-11-18,961,2026-12-01,2,0,0,2026-12-01
+7528217140860985344,2026-11-16,Stacey L.,,https://www.linkedin.com/in/staceylowenwirth/,plain,2026-11-18,,,0,0,0,2026-12-01
+7528227651401138177,2026-11-16,Bridget Anne Espiritu,,https://www.linkedin.com/in/bridget-espiritu/,plain,2026-11-17,202,2026-11-16,0,0,0,2026-12-01
+7528227651401138177,2026-11-16,The Sway Effect,,https://www.linkedin.com/company/theswayeffect/,plain,2026-11-17,2257,2026-12-01,0,0,0,2026-12-01
+7528505098562437121,2026-11-17,Andrea Figueroa-Guerrero,,https://www.linkedin.com/in/andrea-figueroa-guerrero-735987185/,plain,2026-11-18,,,0,0,0,2026-12-01
+7528505098562437121,2026-11-17,Mark-Hans Richer,"Principal, Richer Confidential, Coaching",https://www.linkedin.com/in/mhricher/,words,2026-11-17,2854,2026-12-01,20,1,0,2026-12-01
+7528505098562437121,2026-11-17,Steve Pacheco,President / CEO at American Advertising Federation,https://www.linkedin.com/in/stevepacheco/,words,2026-11-22,5542,2026-11-16,11,0,0,2026-12-01
+7528907301554941954,2026-11-18,Itm Geoghegan,,https://www.linkedin.com/in/timmovations/,plain,2026-11-30,3489,2026-12-01,0,0,0,2026-12-01
+7528907301554941954,2026-11-18,Jonathan Sanchez,,https://www.linkedin.com/in/jonathanleesanchez/,plain,2026-11-23,10159,2026-11-16,0,0,0,2026-12-01
+7529196755037360128,2026-11-19,Alina Ocampo,,https://www.linkedin.com/in/alina-ocampo-96330aa2/,plain,2026-11-21,1291,2026-12-01,0,0,0,2026-12-01
+7529196755037360128,2026-11-19,Alyssa Bernstein,Head of Corporate Communications at Tele,https://www.linkedin.com/in/abernstein2/,words,2026-11-19,1956,2026-12-01,11,0,1,2026-12-01
+7529196755037360128,2026-11-19,Anna Negrón,"Vice President, Corporate Communications",https://www.linkedin.com/in/anna-negrón-4619333a/,words,2026-11-20,2085,2026-12-01,6,0,1,2026-12-01
+7529196755037360128,2026-11-19,Fabian Gonzalez,"Audit Executive, Gilead Sciences",https://www.linkedin.com/in/fabiangonzalez/,words,2026-11-19,3908,2026-12-01,5,0,0,2026-12-01
+7529196755037360128,2026-11-19,Karla Quezada-Torres,,https://www.linkedin.com/in/karla-quezada-torres-800529171/,plain,2026-11-19,2046,2026-12-01,0,0,0,2026-12-01
+7529200771742085120,2026-11-19,DIRECTV Advertising,,,words,2026-11-19,4225,2026-12-01,17,0,0,2026-12-01
+7529200771742085120,2026-11-19,Peter Moylan,,https://www.linkedin.com/in/peter-moylan/,plain,2026-11-19,2280,2026-12-01,0,0,0,2026-12-01
+7529216010848026624,2026-11-19,Isabella Ingemi,,https://www.linkedin.com/in/isabellaing/,plain,2026-11-19,731,2026-12-01,0,0,0,2026-12-01
+7529216010848026624,2026-11-19,The Sway Effect,,https://www.linkedin.com/company/theswayeffect/,plain,2026-11-19,2257,2026-12-01,0,0,0,2026-12-01
+7529216010848026624,2026-11-19,mollie rosen,,https://www.linkedin.com/in/mollie-rosen-708a2128/,plain,2026-11-20,1879,2026-12-01,0,0,0,2026-12-01
+7529301597479215104,2026-11-19,Lori Goode,"Chief Marketing Officer, Index Exchange",https://www.linkedin.com/in/lori-goode/,words,2026-11-23,4430,2026-12-01,54,6,1,2026-12-01
+7529301597479215104,2026-11-19,Robin Steinberg,"SVP, Revenue, Americas - Index Exchange",https://www.linkedin.com/in/robin-steinberg-99006059/,words,2026-11-24,5634,2026-12-01,6,1,1,2026-12-01
+7529303056182697984,2026-11-19,Ananth Nagaraj,,https://www.linkedin.com/in/ananthnagaraj/,plain,2026-11-20,2138,2026-12-01,0,0,0,2026-12-01
+7529303056182697984,2026-11-19,Joe Ligé,"Founder, CEO, Culture Hive Media Group",https://www.linkedin.com/in/joelige/,words,2026-11-20,24077,2026-12-01,5,0,0,2026-12-01
+7529303056182697984,2026-11-19,Joe Park,,https://www.linkedin.com/in/joerebel/,plain,2026-11-20,1736,2026-12-01,0,0,0,2026-12-01
+7529303056182697984,2026-11-19,Max Aggrey,"Board Director, Tech Leader",https://www.linkedin.com/in/maxaggrey/,words,2026-11-20,7117,2026-12-01,2,0,0,2026-12-01
+7530734186396229632,2026-11-23,Jonathan Sanchez,,https://www.linkedin.com/in/jonathanleesanchez/,plain,2026-11-24,10159,2026-11-16,0,0,0,2026-12-01
+7531103325132529664,2026-11-24,The Sway Effect,,https://www.linkedin.com/company/theswayeffect/,plain,2026-11-25,2257,2026-12-01,0,0,0,2026-12-01
+7531117119141261312,2026-11-24,Steve Pacheco,President / CEO at American Advertising Feder,https://www.linkedin.com/in/stevepacheco/,words,2026-11-25,5542,2026-11-16,12,0,4,2026-12-01
+7533507811935182848,2026-12-01,Leo Londoño,,https://www.linkedin.com/in/leolon/,plain,2026-12-01,1945,2026-12-01,0,0,0,2026-12-01
