@@ -161,10 +161,14 @@ async function social() {
   const med = a => { a = a.filter(x => x != null && !isNaN(x)).sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
   const mdy = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const label = p => p ? (p.subject || p.person || String(p.title || '').slice(0, 60)) : '';
-  const li = LV.map(r => { const v = +r.views_3s, d = +r.duration_s, w = v ? +r.watched_ms / v / 1000 : null, p = liPost(r.post_id);
-    return { date: r.date, who: label(p), title: p ? p.title : '', url: p && p.url ? p.url : `https://www.linkedin.com/feed/update/urn:li:activity:${r.post_id}/`, len: d, views: v, watch: w, share: w != null && d ? Math.min(100, w / d * 100) : null }; });
-  const ig = IR.map(r => { const p = igPost(r.shortcode);
-    return { date: r.date, who: label(p), title: p ? p.title : '', url: `https://www.instagram.com/reel/${r.shortcode}/`, views: +r.views, watch: +r.avg_watch_s, skip: +r.skip_rate }; });
+  // only videos that match a published post in the post data are shown: LinkedIn dates a video by its upload, which can
+  // come days before the post goes live (or the post may not be published at all), and the post data gives the real date
+  const liAll = LV.map(r => { const v = +r.views_3s, d = +r.duration_s, w = v ? +r.watched_ms / v / 1000 : null, p = liPost(r.post_id);
+    return { p, up: r.date, date: p ? p.date : r.date, who: label(p), title: p ? p.title : '', url: `https://www.linkedin.com/feed/update/urn:li:ugcPost:${r.post_id}/`, len: d, views: v, watch: w, share: w != null && d ? Math.min(100, w / d * 100) : null }; });
+  const li = liAll.filter(r => r.p), liOut = liAll.filter(r => !r.p);
+  const igAll = IR.map(r => { const p = igPost(r.shortcode);
+    return { p, date: r.date, who: label(p), title: p ? p.title : '', url: `https://www.instagram.com/reel/${r.shortcode}/`, views: +r.views, watch: +r.avg_watch_s, skip: +r.skip_rate }; });
+  const ig = igAll.filter(r => r.p), igOut = igAll.filter(r => !r.p);
   const span = L => [L.reduce((m, r) => r.date < m ? r.date : m, '9999'), L.reduce((m, r) => r.date > m ? r.date : m, '')];
   // LinkedIn by length: the share watched falls as videos get longer
   const BANDS = [[0, 30, 'Under 30 s'], [30, 60, '30 to 60 s'], [60, 90, '60 to 90 s'], [90, 1e9, '90 s or longer']];
@@ -179,14 +183,16 @@ async function social() {
     const rows = (ch === 'LinkedIn' ? li : ig).slice().sort((a, b) => a.date < b.date ? 1 : -1);
     const head = ch === 'LinkedIn' ? '<tr><th>Date</th><th>Subject or post</th><th class="num">Length</th><th class="num">Views, 3 s+</th><th class="num">Avg watched</th><th class="num">Share watched</th></tr>'
       : '<tr><th>Date</th><th>Subject or post</th><th class="num">Views</th><th class="num">Avg watch time</th><th class="num">Skip rate</th></tr>';
-    const name = r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.who || r.title || 'Open the post (not yet in the post data)')}</a>`;
+    const name = r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.who || r.title)}</a>`;
     $('sv-tbl').innerHTML = head + rows.map(r => ch === 'LinkedIn'
       ? `<tr><td class="dim">${mdy(r.date)}</td><td class="post">${name(r)}</td><td class="num">${dur(r.len)}</td><td class="num">${int(r.views)}</td><td class="num">${r.watch == null ? '—' : dur(r.watch)}</td><td class="num">${r.share == null ? '—' : Math.round(r.share) + '%'}</td></tr>`
       : `<tr><td class="dim">${mdy(r.date)}</td><td class="post">${name(r)}</td><td class="num">${int(r.views)}</td><td class="num">${r.watch} s</td><td class="num">${Math.round(r.skip)}%</td></tr>`).join('');
     $('sv-sub').textContent = ch === 'LinkedIn'
       ? `LinkedIn videos posted ${mdy(span(li)[0])} to ${mdy(span(li)[1])}. Share watched is the average time watched by each view of 3 seconds or more, divided by the video's length. It is not a completion rate, which LinkedIn does not report.${bands.length > 1 ? ` The shorter the cut, the more of it people watch: ${bands.map(b => `${b.n.toLowerCase()}, ${Math.round(b.m)}%`).join('; ')}.` : ''}`
       : `Instagram Reels posted ${mdy(span(ig)[0])} to ${mdy(span(ig)[1])}. Instagram reports the average watch time and the share of viewers who swipe away in the first 3 seconds, but not a Reel's length, so a share watched can't be worked out.`;
-    $('sv-src').textContent = ch === 'LinkedIn' ? 'Source: LinkedIn page analytics, video analytics per post (via Supermetrics). Length bands count videos with 100 or more views.' : 'Source: Instagram insights per Reel (via Supermetrics): average watch time and skip rate.';
+    const out = ch === 'LinkedIn' ? liOut : igOut;
+    const left = out.length ? ` ${out.length} ${ch === 'LinkedIn' ? 'video' : 'Reel'}${out.length === 1 ? '' : 's'} uploaded since ${mdy(span(out)[0])} ${out.length === 1 ? 'is' : 'are'} left out until the post appears in the daily post data.` : '';
+    $('sv-src').textContent = (ch === 'LinkedIn' ? 'Source: LinkedIn page analytics, video analytics per post (via Supermetrics). Length bands count videos with 100 or more views.' : 'Source: Instagram insights per Reel (via Supermetrics): average watch time and skip rate.') + left;
   };
   document.querySelectorAll('[data-for="svch"] button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-for="svch"] button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); ch = b.dataset.v; draw(); }));

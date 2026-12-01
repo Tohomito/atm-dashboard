@@ -126,7 +126,7 @@ Visits from email links average a few seconds and rarely lead to a play, which f
 
 ## Social video (daily)
 
-`data/sm/li_video.csv` (LinkedIn video analytics per post: length, views of 3 seconds or more, milliseconds watched) and `data/sm/ig_reels.csv` (Instagram Reels: average watch time, skip rate, views) come from the daily pull, from October 6. The Video section shows LinkedIn's average share watched (time watched per view divided by length) by length band, and Instagram's skip rate and watch time. Neither platform reports a completion rate, so the page never calls these completions.
+`data/sm/li_video.csv` (LinkedIn video analytics per post: length, views of 3 seconds or more, milliseconds watched) and `data/sm/ig_reels.csv` (Instagram Reels: average watch time, skip rate, views) come from the daily pull, from October 6. The Video section shows LinkedIn's average share watched (time watched per view divided by length) by length band, and Instagram's skip rate and watch time. Neither platform reports a completion rate, so the page never calls these completions. Only videos that match a published post in li_posts.csv or ig_posts.csv are shown, dated by the post: LinkedIn dates a video by its upload, which can come days before the post goes live. Videos with no matching post are counted in the card's source line until the post data catches up. LinkedIn links use urn:li:ugcPost:<post_id>.
 
 ## Mis-tag check (weekly)
 
