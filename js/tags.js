@@ -37,7 +37,9 @@ function boardTagger(rows, companies) {
     }
     if (!b) return {};
     const out = { boardItem: b.item, programs: (b.programs || '').split(';').filter(Boolean) };
-    if (firm) out.seriesName = b.series; else if (b.series && !seriesOf(p)) out.seriesName = b.series;
+    // a firm match sets the series; a board item not yet tagged falls back to the series in its own name
+    // (e.g. "Trend Watch: ..."), not to words in the post, which can say "newsroom" or "masterclass" in passing
+    if (firm) out.seriesName = b.series || seriesOf({ title: b.item }); else if (b.series && !seriesOf(p)) out.seriesName = b.series;
     if (b.partner && firm) {
       const c = byName.get(norm(b.partner));
       if (!(c && c.industry === 'ATM')) { out.partners = [c ? c.partner : b.partner]; out.industry = c ? c.industry : ''; }
