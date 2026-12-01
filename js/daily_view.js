@@ -268,11 +268,15 @@ function render(S) {
     const pool = words.length ? POSTS.filter(p => { const h = hay(p); return words.every(w => h.includes(w)); }) : recentPosts;
     return pool.filter(p => topCh === 'all' || p.ch === topCh);
   };
+  // LinkedIn posts that LinkedIn lists but Supermetrics' per-post report has not returned yet (it runs 0 to 5 days behind)
+  const waitNote = () => { const W = (S.SM && S.SM.li_waiting) || []; if (!W.length) return '';
+    const first = W.reduce((m, w) => w.created < m ? w.created : m, W[0].created);
+    return ` ${W.length} LinkedIn post${W.length === 1 ? '' : 's'} created since ${slash(first)} ${W.length === 1 ? 'is' : 'are'} not here yet: Supermetrics' per-post report has not returned ${W.length === 1 ? 'it' : 'them'}. ${W.length === 1 ? 'It appears' : 'They appear'} when it catches up.`; };
   const topHead = rows => {
     setHTML('d-top-title', topQ ? `Posts matching "${esc(topQ)}"` : 'Top content, last 30 days');
     setHTML('d-top-sub', topQ
       ? `${rows.length} post${rows.length === 1 ? '' : 's'} from ${slash(POSTS.reduce((m, p) => p.date < m ? p.date : m, POST_END))} to ${slash(POST_END)}. Clear the search to return to the last 30 days. Click a header to sort. Green rates beat the channel's median.`
-      : `Posts published ${slash(winStart)} to ${slash(POST_END)}. Search to look through every post. Click a header to sort. Green rates beat the channel's median.`);
+      : `Posts published ${slash(winStart)} to ${slash(POST_END)}. Search to look through every post. Click a header to sort. Green rates beat the channel's median.${waitNote()}`);
   };
   const drawTop = sortable('d-top', COLS, topRows, { key: 'reach', onDraw: topHead });
   seg('top', v => { topCh = v; drawTop(); });

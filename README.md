@@ -64,6 +64,8 @@ A scheduled task rewrites these files every Monday morning; the page reads them 
 
 Where these overlap the daily sheet they win. The sheet still supplies the LinkedIn peer set and the hand-tagged person, company and series on each post; posts without a tag get the guest's name and company from the post text. Posts before Oct 6, 2026 stay in `js/archive.js`.
 
+- LinkedIn's per-post report (update_details) runs 0 to 5 days behind LinkedIn, and it dates each post by when it was created, which for a scheduled post can be days before it went live (Michael Fitzsimmons' post was created Nov 25 and went live Nov 30). The daily pull lists posts LinkedIn has but the report has not returned yet (ugc_details) in data/sm/meta.json as li_waiting, and the Top content table names how many are waiting. They are never added with blank figures; the report fills them in when it catches up.
+
 ## Briefings (weekly)
 
 The Briefings view has two tabs. `data/briefings.csv` holds the written parts of the editorial briefing, rewritten every Monday by a scheduled task:
