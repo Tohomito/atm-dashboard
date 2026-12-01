@@ -164,8 +164,8 @@ function render(S) {
   const Hn = monthName(Hm);
   const tiles = [
     [full(perPost(Hm)), `LinkedIn organic reach per post, ${Hn}`, `${pc(perPost(Hm), B_perPost)} ${esc(`(${full(B_perPost)}, ${span(benchKeys)})`)}`],
-    [engRate(Hm).toFixed(2) + '%', `LinkedIn engagement rate, ${Hn}`, `${pt(engRate(Hm), B_engRate)} (${B_engRate.toFixed(2)}%)`],
-    [`${sign(liMoM(Hm))}${liMoM(Hm).toFixed(1)}%`, `LinkedIn follower growth, ${Hn}`, `${pt(liMoM(Hm), B_liMoM)} (${sign(B_liMoM)}${(B_liMoM ?? 0).toFixed(1)}%/mo)`],
+    [engRate(Hm) == null ? '—' : engRate(Hm).toFixed(2) + '%', `LinkedIn engagement rate, ${Hn}`, `${pt(engRate(Hm), B_engRate)}${B_engRate != null ? ` (${B_engRate.toFixed(2)}%)` : ''}`],
+    [liMoM(Hm) == null ? '—' : `${sign(liMoM(Hm))}${liMoM(Hm).toFixed(1)}%`, `LinkedIn follower growth, ${Hn}`, `${pt(liMoM(Hm), B_liMoM)} (${sign(B_liMoM)}${(B_liMoM ?? 0).toFixed(1)}%/mo)`],
     [igH ? `${sign(igH.mom)}${igH.mom.toFixed(1)}%` : '—', `Instagram follower growth, ${Hn}`, `${pt(igH?.mom ?? null, B_igMoM)}${B_igMoM != null ? ` (${sign(B_igMoM)}${B_igMoM.toFixed(1)}%/mo)` : ''}`],
     [fmt(igNow?.ig_reach), `Instagram reach, 28 days to ${igNow ? mdy(igNow.date) : '—'}`, igPrev ? `${chg(`${pctTxt(igNow.ig_reach, igPrev.ig_reach)} vs prior 28 days`, igNow.ig_reach - igPrev.ig_reach)} (${esc(fmt(igPrev.ig_reach))})` : ''],
     [fmt(ytH?.views), `YouTube views, ${ytH ? monthName(ytH.k) : ''}`, `${pc(ytH?.views, ytBV)} ${esc(`(${fmt(ytBV)}/mo, ${span(ytBench.map(m => m.k))})`)}`],
@@ -259,10 +259,24 @@ function render(S) {
     { k: 'comments', label: 'Comments', num: 1, cls: 'num', show: r => full(r.comments) },
     { k: 'amp', label: 'Reposts / shares', num: 1, cls: 'num', show: r => full(r.amp) }
   ];
-  let topCh = 'all';
-  const drawTop = sortable('d-top', COLS, () => recentPosts.filter(p => topCh === 'all' || p.ch === topCh), { key: 'reach' });
+  // with a search, the table looks through every post since the start of the record; without one, the last 30 days
+  let topCh = 'all', topQ = '';
+  const T = () => window.ATMTags;
+  const hay = p => [p.person, p.subject, p.company, p.title, p.text, p.seriesTag, p.programsTag, T() ? T().seriesOf(p) : ''].join(' ').toLowerCase();
+  const topRows = () => {
+    const words = topQ.toLowerCase().split(/\s+/).filter(Boolean);
+    const pool = words.length ? POSTS.filter(p => { const h = hay(p); return words.every(w => h.includes(w)); }) : recentPosts;
+    return pool.filter(p => topCh === 'all' || p.ch === topCh);
+  };
+  const topHead = rows => {
+    setHTML('d-top-title', topQ ? `Posts matching "${esc(topQ)}"` : 'Top content, last 30 days');
+    setHTML('d-top-sub', topQ
+      ? `${rows.length} post${rows.length === 1 ? '' : 's'} from ${slash(POSTS.reduce((m, p) => p.date < m ? p.date : m, POST_END))} to ${slash(POST_END)}. Clear the search to return to the last 30 days. Click a header to sort. Green rates beat the channel's median.`
+      : `Posts published ${slash(winStart)} to ${slash(POST_END)}. Search to look through every post. Click a header to sort. Green rates beat the channel's median.`);
+  };
+  const drawTop = sortable('d-top', COLS, topRows, { key: 'reach', onDraw: topHead });
   seg('top', v => { topCh = v; drawTop(); });
-  setHTML('d-top-sub', `Posts published ${slash(winStart)} to ${slash(POST_END)}. Click a header to sort. Green rates beat the channel's median.`);
+  let qT; $('top-q') && $('top-q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { topQ = e.target.value.trim(); drawTop(); }, 150); });
 
   setHTML('foot-daily', `Daily and per-post figures (the 7/14/30-day section, the Overview scorecards, YouTube watch hours, F) refresh each time the page opens, from LinkedIn page analytics, Meta Business Suite and YouTube Studio reads. Instagram reach and views on the daily series are 28-day rolling figures. Boosted Instagram posts report organic and paid together.`);
   document.documentElement.dataset.dailyReady = '1';

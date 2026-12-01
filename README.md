@@ -114,6 +114,20 @@ The video section shows how far people watch each episode on atm.media and how v
 
 Visits from email links average a few seconds and rarely lead to a play, which fits email security software opening newsletter links; the section shows them separately and leaves them out of the episode table's visit counts.
 
+## Search and top posts
+
+- The "Top content" table in the posts section has a search box. Empty, the table shows the last 30 days; with words in it, the table looks through every post since May 21 and matches the person, subject, company, series, program and post text.
+- Briefings, Client and partner proof has a Subject filter and a "Top posts" table. Subject is the person interviewed; for a post with several guests (two or more ATM Kitchen board items on one post) or no single guest, it is the event program (CES, the Upfronts, the Awards). `data/subjects.csv` (post_key,subject,note) overrides it for any post: post_key is the LinkedIn post id as `li:<id>` or the Instagram link as `ig:<url>`. Use it to name an event such as CES when the board item does not carry it.
+- The top-posts table follows all four filters, shows at most 50 posts (by impressions or reach unless a header is clicked; the sort runs across every matching post before the cap), and switches between all time and 30 days.
+
+## Subject-line tests (weekly, Fridays)
+
+`data/newsletter/subject_tests.csv` holds every beehiiv A/B subject-line test (one row per line tested), written by the weekly newsletter refresh from get_post_stats. The Newsletter view of At a glance shows the latest test; Briefings, Editorial decisions shows every test, which gaps were large enough to trust (two-proportion test, 95 in 100) and how the styles compare inside the tests that tried them. Style: "names" lists two or more people or brands, "hook" is one idea (it may name one person), "event" leads with an event or a call to vote, and "title case"/"lowercase" mark capitalization tests. Opens are first-hour opens on the test sample, so they run below the send's final open rate.
+
+## Social video (daily)
+
+`data/sm/li_video.csv` (LinkedIn video analytics per post: length, views of 3 seconds or more, milliseconds watched) and `data/sm/ig_reels.csv` (Instagram Reels: average watch time, skip rate, views) come from the daily pull, from October 6. The Video section shows LinkedIn's average share watched (time watched per view divided by length) by length band, and Instagram's skip rate and watch time. Neither platform reports a completion rate, so the page never calls these completions.
+
 ## Mis-tag check (weekly)
 
 A Monday scheduled task on Matt's Mac uses Chrome, signed in to LinkedIn, to search last week's posts that mention "At The Moment" and also name a guest, company or series ATM featured. Where the tag points to the separate "At The Moment" page instead of ATM's page (105562357), it adds a row to `data/mistags.csv` (found, post_date, poster, post_url, about, tag_points_to, fix, status; status `open`, `fixed` or `not a mis-tag`). It also records the other page's follower count in `data/mistags_meta.json` (`checked`, `other_page.url`, `other_page.followers` as {date, count}). The Actions tab lists open rows. The task never comments on, reacts to or messages anyone.

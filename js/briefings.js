@@ -38,7 +38,7 @@ setTab(fromHash(), false);
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#briefings')) setTab(fromHash(), false); });
 
 /* ---------- series and partner tagging: js/tags.js ---------- */
-const { seriesOf, boardTagger } = window.ATMTags;
+const { seriesOf, boardTagger, boardKey } = window.ATMTags;
 function tagger(companies) {
   const byName = new Map(), byNorm = new Map();
   for (const c of companies) { byName.set(c.name, c); byNorm.set(norm(c.name), c); if (!byNorm.has(norm(c.partner))) byNorm.set(norm(c.partner), c); }
@@ -96,13 +96,27 @@ function editorial(B, S) {
 }
 
 /* ---------- client and partner proof ---------- */
-function proof(S, companies, syn, senior, func, execs, board = []) {
+function proof(S, companies, syn, senior, func, execs, board = [], subjects = []) {
   const tag = tagger(companies), btag = boardTagger(board, companies);
   const ALL = S.POSTS.map(p => { const b = btag(p); const t = tag(p); return Object.assign({}, p, t, { seriesName: seriesOf(p) }, b, b.partners && !b.industry && t.industry ? { industry: t.industry } : {}); });
+  // subject: the person interviewed; for a post with several guests or no single guest, the event (CES, the Upfronts, the Awards).
+  // data/subjects.csv overrides by post key (LinkedIn post id, li:…, or Instagram link, ig:…).
+  const perKey = new Map(); for (const r of board) for (const k of (r.posts || '').split(' ').filter(Boolean)) (perKey.get(k) || perKey.set(k, new Set()).get(k)).add(r.item_id);
+  const EVENT = /awards|hall of achievement|espy|upfront|cannes|\bces\b|^events$/i;
+  const SUBJ = new Map(subjects.map(r => [r.post_key, r.subject]));
+  const subjectOf = p => {
+    const k = boardKey(p); if (k && SUBJ.has(k)) return SUBJ.get(k);
+    const ev = (p.programs || []).find(x => EVENT.test(x)) || '';
+    if (k && (perKey.get(k) || new Set()).size >= 2) return ev;
+    return p.person ? p.person.trim() : ev;
+  };
+  ALL.forEach(p => { p.subject = subjectOf(p); });
+  // hand the board series and subject back to the shared posts, so the search on the posts table can find them
+  S.POSTS.forEach((p, i) => { p.seriesTag = ALL[i].seriesName || ''; p.subject = ALL[i].subject || ''; p.programsTag = (ALL[i].programs || []).join(' '); });
   const first = ALL.reduce((m, p) => p.date < m ? p.date : m, '9999'), last = ALL.reduce((m, p) => p.date > m ? p.date : m, '');
   const count = key => { const m = new Map(); for (const p of ALL) for (const v of [].concat(p[key] || [])) if (v) m.set(v, (m.get(v) || 0) + 1); return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
   const fill = (id, list, label) => { $(id).innerHTML = `<option value="">All ${label}</option>` + list.map(([v, n]) => `<option value="${esc(v)}">${esc(v)} (${n})</option>`).join(''); };
-  fill('pf-partner', count('partners'), 'partners'); fill('pf-series', count('seriesName'), 'series'); fill('pf-industry', count('industry'), 'industries');
+  fill('pf-partner', count('partners'), 'partners'); fill('pf-series', count('seriesName'), 'series'); fill('pf-industry', count('industry'), 'industries'); fill('pf-subject', count('subject'), 'subjects');
   const chMed = ch => median(ALL.filter(p => p.ch === ch).map(p => p.reach)), erMed = ch => median(ALL.filter(p => p.ch === ch).map(p => p.er));
   const MED = { LinkedIn: chMed('LinkedIn'), Instagram: chMed('Instagram') }, ERM = { LinkedIn: erMed('LinkedIn'), Instagram: erMed('Instagram') };
 
@@ -123,7 +137,7 @@ function proof(S, companies, syn, senior, func, execs, board = []) {
       || liPosts.find(p => dayGap(p.date, r.date) <= 1 && (who ? norm(p.person || '').includes(who) || norm(p.title || '').startsWith(who) : r.company && norm(p.company || '') === norm(r.company)));
     return { label: r.label, month: r.month, date: r.date, reposters: r.reposters || '', post, org, syn: sy, lift: org ? (org + sy) / org : null,
       net: +r.reposter_followers || 0, atmF: +r.atm_followers || 0, unk: r.followers_unknown === '' || r.followers_unknown == null ? null : +r.followers_unknown,
-      partners: post ? post.partners || [] : [], series: post ? post.seriesName || '' : '', industry: post ? post.industry || '' : '' };
+      partners: post ? post.partners || [] : [], series: post ? post.seriesName || '' : '', industry: post ? post.industry || '' : '', subject: post ? post.subject || '' : '' };
   }).filter(r => r.lift != null).sort((a, b) => b.lift - a.lift);
   const synMonths = [...new Set(syn.map(r => r.month))].sort().map(k => new Date(k + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long' }));
   const synSpan = synMonths.length ? `${synMonths[0]}${synMonths.length > 1 ? ` to ${synMonths.at(-1)}` : ''}` : '';
@@ -155,7 +169,7 @@ function proof(S, companies, syn, senior, func, execs, board = []) {
   const beatCount = P => { const xs = P.filter(p => p.reach != null && MED[p.ch]); return { n: xs.filter(p => p.reach > MED[p.ch]).length, of: xs.length }; };
   const chLine = (P, base) => ['LinkedIn', 'Instagram'].map(ch => { const m = medBy(P, ch), b = base ? medBy(base, ch) : MED[ch]; return m != null && b ? `${ch}: median ${full(m)} against ${full(b)} (${ratioTxt(m / b)})` : null; }).filter(Boolean);
   const hasPartner = (r, name) => (r.partners || []).includes(name);
-  const synFor = f => SYN.filter(r => (!f.partners || hasPartner(r, f.partners)) && (!f.seriesName || r.series === f.seriesName) && (!f.industry || r.industry === f.industry));
+  const synFor = f => SYN.filter(r => (!f.partners || hasPartner(r, f.partners)) && (!f.seriesName || r.series === f.seriesName) && (!f.industry || r.industry === f.industry) && (!f.subject || r.subject === f.subject));
   const synWho = r => r.reposters ? `, reposted by ${r.reposters}` : '';
   // reach of the reposters' own networks, when the weekly read recorded follower counts
   // potential audience only: follower totals overlap and say nothing about how many people saw the repost
@@ -238,16 +252,18 @@ function proof(S, companies, syn, senior, func, execs, board = []) {
   try { seriesCompare(ALL, MED, SYN, last); } catch (e) { console.error('series compare', e); }
 
   const draw = () => {
-    const f = { partners: $('pf-partner').value, seriesName: $('pf-series').value, industry: $('pf-industry').value };
-    const P = ALL.filter(p => (!f.partners || p.partners.includes(f.partners)) && (!f.seriesName || p.seriesName === f.seriesName) && (!f.industry || p.industry === f.industry));
-    const label = [f.partners, f.seriesName, f.industry].filter(Boolean).join(' · ');
+    const f = { partners: $('pf-partner').value, seriesName: $('pf-series').value, industry: $('pf-industry').value, subject: $('pf-subject').value };
+    const P = ALL.filter(p => (!f.partners || (p.partners || []).includes(f.partners)) && (!f.seriesName || p.seriesName === f.seriesName) && (!f.industry || p.industry === f.industry) && (!f.subject || p.subject === f.subject));
+    const label = [f.subject, f.partners, f.seriesName, f.industry].filter(Boolean).join(' · ');
+    drawTopPosts(P, label);
     const li = P.filter(p => p.ch === 'LinkedIn'), ig = P.filter(p => p.ch === 'Instagram');
     const liImpr = li.reduce((s, p) => s + (p.reach || 0), 0), igReach = ig.reduce((s, p) => s + (p.reach || 0), 0);
-    const verb = f.partners ? 'featuring' : 'in';
+    const verb = f.partners || f.subject ? 'featuring' : 'in';
     $('pf-scope').innerHTML = P.length ? `<b>${P.length}</b> post${P.length === 1 ? '' : 's'}${label ? ` ${verb} <b>${esc(label)}</b>` : ''} from ${dateTxt(first)} to ${dateTxt(last)}: ${li.length} on LinkedIn, ${ig.length} on Instagram.` : `No posts match ${esc(label)}. Try a broader filter.`;
     if (!P.length) { ['pp-audience', 'pp-content', 'pp-amp'].forEach(id => $(id).innerHTML = ''); return; }
+    const profile = f.partners || f.seriesName || f.industry;
     const audLine = `${dirPlus}% of ATM's LinkedIn followers are director level or above${adv ? `, and ${adv.value}% work in advertising services` : ''} (LinkedIn page admin, September).`;
-    if (label) {
+    if (profile) {
       $('pf-scope').innerHTML += ` <span class="dim">Audience: ${esc(audLine)}</span>`;
       if (f.partners) partnerProfile(f, P, f.partners); else if (f.seriesName) seriesProfile(f, P, f.seriesName); else industryProfile(f, P, f.industry);
       return;
@@ -286,8 +302,50 @@ function proof(S, companies, syn, senior, func, execs, board = []) {
         'LinkedIn reposts and Instagram shares, per post', sent);
     }
   };
-  ['pf-partner', 'pf-series', 'pf-industry'].forEach(id => $(id).addEventListener('change', draw));
-  $('pf-clear').addEventListener('click', () => { ['pf-partner', 'pf-series', 'pf-industry'].forEach(id => $(id).value = ''); draw(); });
+  /* top posts for the current filters: the 50 highest by the chosen sort, all time or the last 30 days */
+  const CAP = 50; let tpWin = 'all', tpKey = 'reach', tpDir = 'desc', tpLast = [], tpLabel = '';
+  const TCOLS = [
+    { k: 'date', label: 'Date', show: p => `<span class="dim">${mdy(p.date)}</span>` },
+    { k: 'ch', label: 'Channel', show: p => p.ch === 'LinkedIn' ? 'LI' : 'IG' },
+    { k: 'subject', label: 'Subject', show: p => p.subject ? esc(p.subject) : '<span class="dim">—</span>' },
+    { k: 'company', label: 'Company', show: p => p.company ? esc(p.company) : '<span class="dim">—</span>' },
+    { k: 'title', label: 'Post', cls: 'post', show: p => (p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(cut(p.title, 110))}</a>` : esc(cut(p.title, 110))) },
+    { k: 'reach', label: 'Impr / reach', num: 1, cls: 'num', show: p => full(p.reach) },
+    { k: 'x', label: 'Vs median', num: 1, cls: p => 'num' + (p.x != null && p.x >= 1 ? ' beat' : ''), show: p => p.x == null ? '—' : p.x.toFixed(1) + '×' },
+    { k: 'er', label: 'Eng. rate', num: 1, cls: p => 'num' + (p.er != null && ERM[p.ch] != null && p.er >= ERM[p.ch] ? ' beat' : ''), show: p => p.er == null ? '—' : p.er.toFixed(2) + '%' },
+    { k: 'comments', label: 'Comments', num: 1, cls: 'num', show: p => full(p.comments) },
+    { k: 'amp', label: 'Reposts / shares', num: 1, cls: 'num', show: p => full(p.amp) }
+  ];
+  ALL.forEach(p => { p.x = p.reach != null && MED[p.ch] ? p.reach / MED[p.ch] : null; });
+  function drawTopPosts(P, label) {
+    if (P) { tpLast = P; tpLabel = label; }
+    const from = addDays(last, -29);
+    const pool = tpLast.filter(p => tpWin === 'all' || p.date >= from);
+    const c = TCOLS.find(x => x.k === tpKey);
+    const rows = [...pool].sort((a, b) => {
+      let x = a[tpKey], y = b[tpKey];
+      if (c.num) { if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; }
+      else { x = String(x ?? '').toLowerCase(); y = String(y ?? '').toLowerCase(); if (!x && y) return 1; if (!y && x) return -1; }
+      const r = x < y ? -1 : x > y ? 1 : 0; return tpDir === 'asc' ? r : -r;
+    }).slice(0, CAP);
+    const t = $('pp-top');
+    t.innerHTML = '<tr>' + TCOLS.map(c => `<th class="sortable" data-k="${c.k}"${c.k === tpKey ? ` aria-sort="${tpDir === 'asc' ? 'ascending' : 'descending'}"` : ''}>${c.label}${c.k === tpKey ? (tpDir === 'asc' ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>'
+      + (rows.length ? rows.map(p => '<tr>' + TCOLS.map(c => `<td${c.cls ? ` class="${typeof c.cls === 'function' ? c.cls(p) : c.cls}"` : ''}>${c.show(p)}</td>`).join('') + '</tr>').join('') : `<tr><td colspan="${TCOLS.length}" class="dim">No posts in this window. Try All time.</td></tr>`);
+    t.querySelectorAll('th.sortable').forEach(th => th.onclick = () => { const k = th.dataset.k, cc = TCOLS.find(x => x.k === k); if (tpKey === k) tpDir = tpDir === 'asc' ? 'desc' : 'asc'; else { tpKey = k; tpDir = cc.num ? 'desc' : 'asc'; } drawTopPosts(); });
+    const span = tpWin === 'all' ? `from ${dateTxt(first)} to ${dateTxt(last)}` : `from ${dateTxt(from)} to ${dateTxt(last)}`;
+    const sortName = c.label.toLowerCase();
+    $('pp-top-title').textContent = tpLabel ? `Top posts: ${tpLabel}` : 'Top posts, all of ATM';
+    $('pp-top-sub').innerHTML = pool.length > CAP
+      ? `The top ${CAP} of ${full(pool.length)} posts ${span}, by ${esc(sortName)}. Click a header to re-rank all ${full(pool.length)}; add a filter above to narrow the list. Green beats the channel's median.`
+      : `${pool.length ? `All ${full(pool.length)}` : 'No'} post${pool.length === 1 ? '' : 's'} ${span}, by ${esc(sortName)}. Click a header to sort. Green beats the channel's median.`;
+  }
+  document.querySelectorAll('[data-for="pptop"] button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-for="pptop"] button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    tpWin = b.dataset.v; drawTopPosts();
+  }));
+
+  ['pf-partner', 'pf-series', 'pf-industry', 'pf-subject'].forEach(id => $(id).addEventListener('change', draw));
+  $('pf-clear').addEventListener('click', () => { ['pf-partner', 'pf-series', 'pf-industry', 'pf-subject'].forEach(id => $(id).value = ''); draw(); });
   draw();
 }
 
@@ -377,16 +435,52 @@ function tests(T) {
   draw();
 }
 
+/* ---------- newsletter subject-line tests (data/newsletter/subject_tests.csv, from beehiiv) ----------
+   Each test sends every line to an equal share of a sample for one hour, then the line with the most unique opens goes
+   to everyone else. A gap counts as clear when a two-proportion test puts it beyond what chance would produce 95 times in 100. */
+const zTwo = (o1, n1, o2, n2) => { const p = (o1 + o2) / (n1 + n2), se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2)); return se ? (o1 / n1 - o2 / n2) / se : 0; };
+function subjectTests(R) {
+  const host = $('brief-subjects'); if (!host) return;
+  if (!R.length) { host.innerHTML = '<p class="dim">No subject-line tests on file yet.</p>'; return; }
+  const byPost = new Map(); for (const r of R) (byPost.get(r.post_id) || byPost.set(r.post_id, []).get(r.post_id)).push({ ...r, n: +r.delivered, o: +r.unique_opens, rate: +r.unique_opens / +r.delivered * 100 });
+  const tests = [...byPost.values()].map(L => {
+    L.sort((a, b) => b.rate - a.rate);
+    const win = L.find(x => x.winner === 'yes') || L[0], ru = L.find(x => x !== win);
+    const z = ru ? zTwo(win.o, win.n, ru.o, ru.n) : 0;
+    return { date: L[0].date, title: L[0].send_title, pct: L[0].sample_pct, lines: L, win, ru, gap: ru ? win.rate - ru.rate : 0, clear: z >= 1.96, control: win.role === 'control' };
+  }).sort((a, b) => a.date < b.date ? 1 : -1);
+  const clear = tests.filter(t => t.clear);
+  // style against style, compared inside each test that tried both, since base open rates differ from send to send
+  const within = (a, b) => { const d = []; for (const t of tests) { const A = t.lines.filter(x => x.style === a), B = t.lines.filter(x => x.style === b); if (!A.length || !B.length) continue;
+      const m = L => L.reduce((s, x) => s + x.rate, 0) / L.length; d.push({ t, diff: m(A) - m(B) }); } return d; };
+  const nh = within('names', 'hook'), tc = within('title case', 'lowercase');
+  const verdict = c => c ? 'a clear win' : 'too close to call';
+  const lead = [`${tests.length} test${tests.length === 1 ? '' : 's'} since ${dateTxt(tests.at(-1).date)}. ${clear.length ? `${(['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][clear.length] || clear.length)} produced a clear winner (${clear.map(t => dateTxt(t.date)).join(', ')}); the rest` : 'None produced a clear winner: every gap'} fell within what chance alone would produce, given about ${full(Math.round(median(tests.map(t => t.win.n)) / 10) * 10)} people per line over one hour.`];
+  if (nh.length) { const up = nh.filter(x => x.diff > 0).length, avg = nh.reduce((s, x) => s + x.diff, 0) / nh.length;
+    lead.push(`Lines that list two or more people or brands beat single-hook lines in ${up} of the ${nh.length} tests that tried both, by ${Math.abs(avg).toFixed(1)} points on average${up === nh.length && nh.length >= 5 ? '. No single gap was clear, but a lead in every test is unlikely to be chance alone; a few more tests would settle it' : up === nh.length ? '. No single gap was clear, and that is too few tests to call it a pattern yet' : ''}.`); }
+  if (tc.length) { const up = tc.filter(x => x.diff > 0), cl = tests.filter(t => t.clear && tc.some(x => x.t === t));
+    const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`;
+    lead.push(`Capitalization was tested ${tc.length} times: title case won ${times(up.length)}${cl.length ? `${up.length === cl.length ? ',' : ', including'} the ${cl.length === 1 ? 'one clear result' : 'clear results'} (${cl.map(t => `${dateTxt(t.date)}, by ${t.gap.toFixed(1)} points`).join('; ')})` : ''}, and lowercase won ${times(tc.length - up.length)} by gaps within chance.`); }
+  const three = tests.filter(t => t.lines.length >= 3).length;
+  const rec = three ? `Recommend testing two lines instead of three. With three, each line goes to about a third of the sample, so only large gaps can be read; ${three} of the ${tests.length} tests split three ways.` : '';
+  const style = s => ({ names: 'Names', hook: 'Single hook', event: 'Event', 'title case': 'Title case', lowercase: 'Lowercase' }[s] || s || '—');
+  const rows = tests.map(t => t.lines.map((x, i) => `<tr${i === 0 ? ' class="first"' : ''}><td>${i === 0 ? dateTxt(t.date) : ''}</td><td class="sl${x === t.win ? ' win' : ''}">${esc(x.subject_line)}${x.role === 'control' ? ' <span class="dim">(control)</span>' : ''}</td><td>${style(x.style)}</td><td class="num${x === t.win ? ' win' : ''}">${x.rate.toFixed(1)}%</td><td class="num">${full(x.n)}</td><td>${i === 0 ? `${x === t.win ? 'Won' : ''} ${t.ru ? `by ${t.gap.toFixed(1)} pts: ${verdict(t.clear)}` : ''}` : (x === t.win ? 'Won' : '')}</td></tr>`).join('')).join('');
+  host.innerHTML = `<div class="subj-lead">${lead.map(x => `<p>${esc(x)}</p>`).join('')}${rec ? `<p><b>${esc(rec)}</b></p>` : ''}</div>
+    <div class="tblwrap tall"><table class="posts subj-tbl"><tr><th>Send</th><th>Subject line</th><th>Style</th><th>Opened, first hour</th><th>Delivered</th><th>Result</th></tr>${rows}</table></div>
+    <p class="src">Source: beehiiv A/B test results per send. Opens are unique opens in the test's first hour on a ${[...new Set(tests.map(t => t.pct + '%'))].join(' or ')} sample, so they run below the send's final open rate. Clear means the gap between the winner and the next line is beyond what chance would produce 95 times in 100 (two-proportion test). Names: lists two or more people or brands. Single hook: one idea, which may name one person.</p>`;
+}
+
 Promise.all([window.ATMDailyReady, window.ATMScoreReady]).then(async ([S]) => {
   if (!S || !S.POSTS) return;
-  const [B, companies, syn, senior, func, execs, T, BT, RR] = await Promise.all([getCSV('data/briefings.csv'), getCSV('data/companies.csv'),
-    getCSV('data/syndication.csv'), getCSV('data/scorecard/charts/c-senior.csv'), getCSV('data/scorecard/charts/c-func.csv'), getCSV('data/execs.csv'), getCSV('data/tests.csv'), getCSV('data/board_tags.csv'), getCSV('data/repost_runs.csv')]);
+  const [B, companies, syn, senior, func, execs, T, BT, RR, SJ, ST] = await Promise.all([getCSV('data/briefings.csv'), getCSV('data/companies.csv'),
+    getCSV('data/syndication.csv'), getCSV('data/scorecard/charts/c-senior.csv'), getCSV('data/scorecard/charts/c-func.csv'), getCSV('data/execs.csv'), getCSV('data/tests.csv'), getCSV('data/board_tags.csv'), getCSV('data/repost_runs.csv'), getCSV('data/subjects.csv'), getCSV('data/newsletter/subject_tests.csv')]);
   const meta = B.find(r => r.kind === 'meta');
   if (meta) $('brief-eyebrow').textContent = `Briefings · ${meta.title}`;
   try { editorial(B, S); } catch (e) { console.error('editorial briefing', e); }
   try { tests(T); } catch (e) { console.error('tests', e); }
+  try { subjectTests(ST); } catch (e) { console.error('subject tests', e); }
   try { repostRuns(RR); } catch (e) { console.error('repost runs', e); }
-  try { proof(S, companies, syn, senior, func, execs, BT); } catch (e) { console.error('proof briefing', e); }
+  try { proof(S, companies, syn, senior, func, execs, BT, SJ); } catch (e) { console.error('proof briefing', e); }
   document.documentElement.dataset.briefReady = '1';
 });
 })();

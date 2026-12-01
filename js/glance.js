@@ -90,10 +90,10 @@ async function loadGA4() {
 const NL = { ready: false };
 async function loadNL() {
   const get = f => fetch(`data/newsletter/${f}?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => t ? parseCSV(t) : []).catch(() => []);
-  const [sends, subs] = await Promise.all(['sends.csv', 'subscribers.csv'].map(get));
+  const [sends, subs, tests] = await Promise.all(['sends.csv', 'subscribers.csv', 'subject_tests.csv'].map(get));
   const meta = await fetch(`data/newsletter/meta.json?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const n = x => +x || 0;
-  Object.assign(NL, { meta, ready: sends.length > 0 && subs.length > 0,
+  Object.assign(NL, { meta, ready: sends.length > 0 && subs.length > 0, tests,
     sends: sends.map(r => ({ date: r.date, title: r.title, delivered: n(r.delivered), opens: n(r.unique_opens), clicks: n(r.unique_verified_clicks), unsubs: n(r.unsubscribes) })).sort((a, b) => a.date < b.date ? -1 : 1),
     subs: subs.map(r => ({ date: r.date, active: n(r.active_subscribers) })).sort((a, b) => a.date < b.date ? -1 : 1) });
   return NL;
@@ -273,6 +273,16 @@ async function drawChart(f, ch, S) {
   cap.textContent = ch === 'nl' ? 'Newsletter active subscribers at month end (monthly)' : 'atm.media users per month (monthly)';
 }
 
+/* the latest subject-line test, for the Newsletter view; the full history is in Briefings, Editorial decisions */
+function subjectCard() {
+  const last = NL.tests.reduce((m, r) => r.date > m ? r.date : m, '');
+  const L = NL.tests.filter(r => r.date === last).map(r => ({ ...r, n: +r.delivered, o: +r.unique_opens, rate: +r.unique_opens / +r.delivered * 100 })).sort((a, b) => b.rate - a.rate);
+  const win = L.find(r => r.winner === 'yes') || L[0], ru = L.find(r => r !== win);
+  let clear = false;
+  if (ru) { const p = (win.o + ru.o) / (win.n + ru.n), se = Math.sqrt(p * (1 - p) * (1 / win.n + 1 / ru.n)); clear = se ? (win.rate - ru.rate) / 100 / se >= 1.96 : false; }
+  const n = `"${win.subject_line}" won${ru ? ` by ${(win.rate - ru.rate).toFixed(1)} points over "${ru.subject_line}"` : ''}: ${clear ? 'a clear win' : 'too close to call'}. Every test is in Briefings, Editorial decisions.`;
+  return { ch: 'nl', all: false, k: 'Latest subject-line test', v: win.rate.toFixed(1) + '%', p: `${mdy(last)}, ${L.length} lines, opens in the first hour`, now: null, prev: null, n };
+}
 /* ---------- key measures: each card belongs to a channel; "All" shows one or two per channel ---------- */
 function measureCards(f, tiles, chan) {
   const period = f.all ? `since ${mdy(f.from)}` : `last ${f.n} days`, prevLabel = `prior ${f.n}d`;
@@ -290,6 +300,7 @@ function measureCards(f, tiles, chan) {
     { ch: 'ig', all: false, k: 'Instagram followers', v: full(f.igFoll), p: f.igFollChange != null ? `${sign(f.igFollChange)}${full(f.igFollChange)} ${period}` : 'latest daily read', now: null, prev: null, n: 'Lifetime total from the daily reads.' },
     { ch: 'yt', all: true, k: 'YouTube subscribers gained', v: f.ytGain != null ? `${sign(f.ytGain)}${full(f.ytGain)}` : '—', p: f.ytGain != null ? `since ${mdy(f.ytFrom)} · ${full(f.ytTotal)} total` : `${full(f.ytTotal)} total; no reading at the start of this window`, now: f.ytGain, prev: f.all ? null : f.ytGainPrev, prevLabel, fmtB: full, n: 'All organic since the ad flight ended in August.' },
     ...(NL.ready ? [(() => { const w = nlWindow(f.from, f.AS_OF); return { ch: 'nl', all: false, k: 'Newsletter verified clicks', v: w && w.n ? full(w.ck) : '—', p: w && w.n ? `${period}, ${w.n} send${w.n > 1 ? 's' : ''}, beehiiv` : `${period}: no sends`, now: null, prev: null, n: w && w.rate != null ? `${w.rate.toFixed(2)}% of delivered email. Bot-filtered unique clickers.` : 'Bot-filtered unique clickers per send.' }; })()] : []),
+    ...(NL.tests && NL.tests.length ? [subjectCard()] : []),
     { ch: 'nl', all: true, k: 'Newsletter verified-click rate', v: ctrNow != null ? ctrNow.toFixed(2) + '%' : '—', p: `${f.monthly}, monthly, share of delivered email`, now: ctrNow, prev: ctrWas, prevLabel: 'month before', fmtB: x => x.toFixed(2) + '%', n: 'Bot-filtered clicks; list size alone is inflated by imports.' },
     ...(GA4.ready ? [
       { ch: 'site', all: false, k: 'Site sessions, last 30 days', v: full(GA4.sess30), p: `to ${mdy(GA4.w[1])}, GA4${GA4.int30 ? ', internal left out' : ''}`, now: null, prev: null, n: (GA4.lp[0] ? `${GA4.lp[0].landing_page} alone drew ${full(+GA4.lp[0].sessions)}.` : '') + (GA4.int30 ? ` Plus ${full(GA4.int30)} internal sessions, counted separately.` : '') },

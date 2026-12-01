@@ -1,0 +1,22 @@
+date,post_id,send_title,sample_pct,role,winner,subject_line,style,delivered,unique_opens
+2026-09-04,post_36fd9765-6aac-4c65-9754-eaebb3fda32f,"Billboard Bars, Women's Sports, and Micro Dramas",10,variant,no,"billboard bars, women's sports, and micro dramas",lowercase,220,81
+2026-09-04,post_36fd9765-6aac-4c65-9754-eaebb3fda32f,"Billboard Bars, Women's Sports, and Micro Dramas",10,control,yes,"Billboard Bars, Women's Sports, and Micro Dramas",title case,227,115
+2026-09-18,post_04be06de-b9ca-4ff6-8a28-52c60cb6533a,Meet The Honorees. Movies Are Back. Fandom Just Got Interactive,10,variant,yes,meet the honorees. movies are back. fandom just got interactive,lowercase,381,155
+2026-09-18,post_04be06de-b9ca-4ff6-8a28-52c60cb6533a,Meet The Honorees. Movies Are Back. Fandom Just Got Interactive,10,control,no,Meet The Honorees. Movies Are Back. Fandom Just Got Interactive,title case,378,144
+2026-09-21,post_8b34bfa1-262d-4b91-90af-70287d1af333,5 Days Left To Submit Your Moment,10,variant,yes,5 days left To Submit Your Moment,lowercase,382,127
+2026-09-21,post_8b34bfa1-262d-4b91-90af-70287d1af333,5 Days Left To Submit Your Moment,10,control,no,5 Days Left To Submit Your Moment,title case,380,123
+2026-10-23,post_e326f3a9-635f-4a7b-a6fb-d6ac34623c6f,The Power of Raising Your Hand,20,variant,yes,"PepsiCo, Marriott Media & PubMatic",names,683,143
+2026-10-23,post_e326f3a9-635f-4a7b-a6fb-d6ac34623c6f,The Power of Raising Your Hand,20,control,no,The Power of Raising Your Hand,hook,688,126
+2026-10-23,post_e326f3a9-635f-4a7b-a6fb-d6ac34623c6f,The Power of Raising Your Hand,20,variant,no,Voting Extended + The 2026 Hall of Achievement,event,681,142
+2026-10-30,post_770de387-1475-4428-a1d3-d2f91fcd0d60,Last Day to Vote for Moment of the Year,20,variant,yes,"Last Day to Vote +  CrowdAxis, SharkNinja & hello",names,876,190
+2026-10-30,post_770de387-1475-4428-a1d3-d2f91fcd0d60,Last Day to Vote for Moment of the Year,20,variant,no,Last Day to Vote + Jill Kelly's Pumpkins 🎃,hook,875,183
+2026-10-30,post_770de387-1475-4428-a1d3-d2f91fcd0d60,Last Day to Vote for Moment of the Year,20,control,no,Last Day to Vote: Moment of the Year,event,874,184
+2026-11-13,post_da398260-43ef-4bc5-b240-12d6d0081b01,The Brand That Became Essential Overnight,20,control,yes,"Clorox, Axios, Upworthy & Particle6",names,1070,296
+2026-11-13,post_da398260-43ef-4bc5-b240-12d6d0081b01,The Brand That Became Essential Overnight,20,variant,no,"Don't Miss: Clorox's Overnight Reinvention, Axios & AI",names,1068,291
+2026-11-13,post_da398260-43ef-4bc5-b240-12d6d0081b01,The Brand That Became Essential Overnight,20,variant,no,What Luddites Can Teach Us About AI,hook,1070,260
+2026-11-20,post_da7101b6-7a92-4bcb-b082-59a061d493a9,"Your Withdrawal: The Latin Grammy Awards, NBC100 & What Only Humans Can Create",20,variant,no,Don't Miss The Recap: The Biggest Night In Latin Music,hook,1277,324
+2026-11-20,post_da7101b6-7a92-4bcb-b082-59a061d493a9,"Your Withdrawal: The Latin Grammy Awards, NBC100 & What Only Humans Can Create",20,control,no,"Latin Grammy Awards, NBC100, and Space Camp",names,1267,334
+2026-11-20,post_da7101b6-7a92-4bcb-b082-59a061d493a9,"Your Withdrawal: The Latin Grammy Awards, NBC100 & What Only Humans Can Create",20,variant,yes,The Theory Behind 20% of US GDP,hook,1270,343
+2026-11-25,post_31afbf89-7afa-4e90-9b36-87afdb143427,"Your Withdrawal: Hasan Minhaj, a Turkey Cake, and Your Pre-Thanksgiving Read",20,variant,no,Before You Log Off: Hasan Minhaj + Your Pre-Thanksgiving Read,hook,1260,235
+2026-11-25,post_31afbf89-7afa-4e90-9b36-87afdb143427,"Your Withdrawal: Hasan Minhaj, a Turkey Cake, and Your Pre-Thanksgiving Read",20,control,yes,"Comedian Hasan Minhaj, CMO Lori Goode, & CEO Joe Ligé",names,1258,251
+2026-11-25,post_31afbf89-7afa-4e90-9b36-87afdb143427,"Your Withdrawal: Hasan Minhaj, a Turkey Cake, and Your Pre-Thanksgiving Read",20,variant,no,Why Hasan Minhaj Is This Year's Cultural Force In Advertising,hook,1262,217
