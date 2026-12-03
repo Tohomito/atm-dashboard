@@ -14,9 +14,9 @@
  },
  "s-yt": {
   "section_headline": "Where November sits in the year",
-  "commentary_as_published": "All organic since September. November to the 28th had 3,021 views, level with October to the 28th (2,996); YouTube had not reported Nov 29 and 30 by Dec 1. The Shorts feed brought 34% of views, up from 18% in October.",
-  "data_vintage": "Dec 1 2026 pull (Nov 1-28 window: YouTube reports late; Nov 29-30 not yet in)",
-  "source_platform_and_window": "Oct and Nov: YouTube via Supermetrics (YT2), pulled Dec 1 2026; October full month (3,812, re-read Dec 1), November Nov 1-28 only. Earlier months: YouTube Studio reports."
+  "commentary_as_published": "All organic since September. November had 3,131 views, 17.9% below October (3,812). The Shorts feed brought 33% of views, up from 23% in October.",
+  "data_vintage": "Dec 3 2026 full-month pull (Nov 1-30 window)",
+  "source_platform_and_window": "Oct and Nov: YouTube via Supermetrics (YT2), full months, re-pulled Dec 3 2026 (October 3,812; November 3,131). Earlier months: YouTube Studio reports."
  },
  "s-ga": {
   "section_headline": "Where November sits in the year",
