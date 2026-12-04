@@ -20,6 +20,7 @@ function parseCSV(t) {
   const [h, ...rest] = rows.filter(x => x.length > 1 || x[0] !== '');
   return h ? rest.map(x => Object.fromEntries(h.map((k, i) => [k, x[i] ?? '']))) : [];
 }
+const fmtD = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 const get = f => fetch(`data/${f}?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => t ? parseCSV(t) : []).catch(() => []);
 
 // a readable name for an episode page from its address
@@ -34,6 +35,15 @@ async function load() {
   if (!sec) return;
   const [videos, pages, journeys, companies, arrivals, benchRows] = await Promise.all(['video/videos.csv', 'video/pages.csv', 'video/journeys.csv', 'companies.csv', 'video/arrivals.csv', 'video/benchmarks.csv'].map(get));
   const B = Object.fromEntries(benchRows.map(r => [r.key, r]));
+  /* email visits that look automated (data/ga4/email_flags.csv): security scanners opening every link as mail arrives.
+     They come out of each episode page's email visits for the month, and the lede says how many and the probable source. */
+  const [flagsAll, autoSrc] = await Promise.all(['ga4/email_flags.csv', 'ga4/email_sources.csv'].map(get));
+  const autoBy = {};
+  flagsAll.filter(r => r.landing_page.startsWith('/episodes/')).forEach(r => { const k = r.date.slice(0, 7) + ' ' + r.landing_page, a = autoBy[k] ??= { n: 0, t: 0 }; a.n += +r.sessions; a.t += +r.sessions * (+r.avg_secs || 0); });
+  pages.forEach(p => { const a = autoBy[p.month + ' ' + p.page]; if (!a) return;
+    const n = Math.min(a.n, +p.sessions_email || 0), rest = (+p.sessions_email || 0) - n;
+    p.secs_email = rest ? String(Math.max(0, ((+p.sessions_email) * (+p.secs_email || 0) - a.t * n / a.n) / rest)) : '0';
+    p.sessions_email = String(rest); p.auto = n; });
   if (!videos.length || !pages.length) { sec.hidden = true; return; }
   const months = [...new Set(pages.map(r => r.month))].sort();
   const industryOf = {};
@@ -69,11 +79,14 @@ async function load() {
     const other = Object.values(vid).filter(v => v.kind === 'other'), otherPlays = other.reduce((a, v) => a + +v.views, 0);
     const allPlays = Object.values(vid).reduce((a, v) => a + +v.views, 0);
     const M = monthName(m);
+    const autoN = pg.reduce((a, p) => a + (p.auto || 0), 0);
+    const autoNote = autoN ? ` ${int(autoN)} email visits to episode pages that look automated (mail scanners opening every link, about a second each) are left out` +
+      (() => { const ns = autoSrc.filter(r => r.from.slice(0, 7) <= m && r.to.slice(0, 7) >= m); return ns.length ? `; probable source: ${ns.map(r => `${r.probable_source}, ${fmtD(r.from)}${r.to !== r.from ? ` to ${fmtD(r.to)}` : ''}`).join('; ')}.` : '.'; })() : '';
 
     $('v-title').textContent = `Video on atm.media, ${M}`;
     $('v-lede').textContent = `Episode videos were played ${int(plays)} times in ${M}, and viewers watched ${wpct}% of each video on average. ` +
       `${pct(fin, plays)}% of plays reached the end. ${pct(sE, sE + sO)}% of the visits that began on an episode page came from email links and lasted ${Math.round(avg('email'))} seconds on average; ` +
-      `visits from social, search and direct links lasted ${dur(avg('other'))}. Few visitors went on to another page: ${int(onward)} moves for ${int(views)} episode page views.`;
+      `visits from social, search and direct links lasted ${dur(avg('other'))}. Few visitors went on to another page: ${int(onward)} moves for ${int(views)} episode page views.` + autoNote;
 
     $('v-tiles').innerHTML = [
       ['Episode plays', int(plays), `${ep.length} episode videos, Vimeo`],

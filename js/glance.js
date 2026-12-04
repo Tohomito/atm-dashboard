@@ -70,12 +70,27 @@ async function loadGA4() {
   const get = f => fetch(`data/ga4/${f}?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => t ? parseCSV(t) : []).catch(() => []);
   const [nrAll, nrExt, chnAll, lp, ev] = await Promise.all(['new_returning.csv', 'new_returning_external.csv', 'channels_30d.csv', 'landing_pages_30d.csv', 'events_30d.csv'].map(get));
   const meta = await fetch(`data/ga4/meta.json?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const [flagsAll, autoSrc] = await Promise.all(['email_flags.csv', 'email_sources.csv'].map(get));
   /* internal sources (channels_30d.csv internal=yes) stay out of the headline figures and are reported on their own;
      new_returning_external.csv is the same monthly pull with those sources filtered out */
   /* the external file is only trusted when this week's meta.json says the pull wrote it (internal_split), so a stale copy is never used */
   const useExt = nrExt.length > 0 && meta.internal_split === true;
   const nr = useExt ? nrExt : nrAll, chn = chnAll.filter(r => r.internal !== 'yes'), chnInt = chnAll.filter(r => r.internal === 'yes');
-  Object.assign(GA4, { nr, chn, chnInt, lp, ev, meta, extOnly: useExt, ready: nr.length > 0 && chn.length > 0 });
+  /* email visits that look automated (data/ga4/email_flags.csv, from tools/email_flags.py): security scanners opening every
+     link as mail arrives. They come out of the email channel and the landing pages for the 30-day window and are reported
+     on their own, with the probable source people recorded in data/ga4/email_sources.csv. */
+  const w30 = meta.window_30d || [];
+  const auto = flagsAll.filter(r => w30.length === 2 && r.date >= w30[0] && r.date <= w30[1]);
+  const autoN = auto.reduce((a, r) => a + (+r.sessions || 0), 0);
+  if (autoN) {
+    const byPage = {}; auto.forEach(r => { byPage[r.landing_page] = (byPage[r.landing_page] || 0) + (+r.sessions || 0); });
+    chn.forEach(r => { if (r.channel === 'Newsletter and email') r.sessions = String(Math.max(0, (+r.sessions || 0) - autoN)); });
+    chn.sort((a, b) => b.sessions - a.sessions);
+    lp.forEach(r => { if (byPage[r.landing_page]) r.sessions = String(Math.max(0, (+r.sessions || 0) - byPage[r.landing_page])); });
+    lp.sort((a, b) => b.sessions - a.sessions);
+  }
+  const notes = autoSrc.filter(r => w30.length === 2 && r.to >= w30[0] && r.from <= w30[1]);
+  Object.assign(GA4, { nr, chn, chnInt, lp, ev, meta, extOnly: useExt, ready: nr.length > 0 && chn.length > 0, auto30: autoN, autoNotes: notes });
   if (GA4.ready) {
     const n = x => +x || 0;
     GA4.months = nr.map(r => ({ key: r.month, nu: n(r.new_users), ru: n(r.returning_users), partial: r.month === meta.partial_month }));
@@ -264,7 +279,7 @@ async function drawChart(f, ch, S) {
   if (ch === 'site' && GA4.ready) {
     host.innerHTML = '';
     C.hbar('glance-chart', GA4.chn.map(r => ({ label: r.channel, value: +r.sessions })), { fmt: C.fmtInt, labW: 230, rowH: 26, aria: 'Site sessions by source, last 30 days' });
-    cap.textContent = `Site sessions by source, ${mdy(GA4.w[0])} to ${mdy(GA4.w[1])} (GA4)${GA4.int30 ? `; ${full(GA4.int30)} internal sessions not shown` : ''}`; return;
+    cap.textContent = `Site sessions by source, ${mdy(GA4.w[0])} to ${mdy(GA4.w[1])} (GA4)${GA4.int30 ? `; ${full(GA4.int30)} internal sessions not shown` : ''}${GA4.auto30 ? `; ${full(GA4.auto30)} email visits that look automated not shown` : ''}`; return;
   }
   const mrows = await getMonthly(ch === 'nl' ? 's-nl' : 's-ga');
   host.innerHTML = '';
@@ -303,7 +318,9 @@ function measureCards(f, tiles, chan) {
     ...(NL.tests && NL.tests.length ? [subjectCard()] : []),
     { ch: 'nl', all: true, k: 'Newsletter verified-click rate', v: ctrNow != null ? ctrNow.toFixed(2) + '%' : '—', p: `${f.monthly}, monthly, share of delivered email`, now: ctrNow, prev: ctrWas, prevLabel: 'month before', fmtB: x => x.toFixed(2) + '%', n: 'Bot-filtered clicks; list size alone is inflated by imports.' },
     ...(GA4.ready ? [
-      { ch: 'site', all: false, k: 'Site sessions, last 30 days', v: full(GA4.sess30), p: `to ${mdy(GA4.w[1])}, GA4${GA4.int30 ? ', internal left out' : ''}`, now: null, prev: null, n: (GA4.lp[0] ? `${GA4.lp[0].landing_page} alone drew ${full(+GA4.lp[0].sessions)}.` : '') + (GA4.int30 ? ` Plus ${full(GA4.int30)} internal sessions, counted separately.` : '') },
+      { ch: 'site', all: false, k: 'Site sessions, last 30 days', v: full(GA4.sess30), p: `to ${mdy(GA4.w[1])}, GA4${GA4.int30 ? ', internal left out' : ''}`, now: null, prev: null, n: (GA4.lp[0] ? `${GA4.lp[0].landing_page} alone drew ${full(+GA4.lp[0].sessions)}.` : '') + (GA4.int30 ? ` Plus ${full(GA4.int30)} internal sessions, counted separately.` : '') + (GA4.auto30 ? ` Email visits that look automated are left out.` : '') },
+      ...(GA4.auto30 ? [{ ch: 'site', all: false, k: 'Email visits that look automated', v: full(GA4.auto30), p: `to ${mdy(GA4.w[1])}, left out of the site figures`, now: null, prev: null,
+        n: `Mail security scanners opening every link as an email arrives: under 3 seconds a visit, mostly from cloud data-center towns.` + GA4.autoNotes.map(r => ` Probable source, ${mdy(r.from)}${r.to !== r.from ? ` to ${mdy(r.to)}` : ''}: ${r.probable_source} (${r.landing_page.replace(/^\/episodes\//, '')}).`).join('') }] : []),
       { ch: 'site', all: false, k: 'Returning visitors', v: retShare(GA4.full) != null ? retShare(GA4.full).toFixed(1) + '%' : '—', p: `${monthName(GA4.full.key)}, share of users`, now: null, prev: null, n: GA4.part ? `${monthName(GA4.part.key)} so far: ${retShare(GA4.part).toFixed(1)}%. Almost every visit is a first visit.` : '' }
     ] : []),
     { ch: 'site', all: true, k: 'Homepage sign-up rate', v: 'Not yet', p: 'starts with October data', now: null, prev: null, n: 'The subscribe prompt moved up the homepage on Oct 1. Judge it on sign-ups per homepage session, not total subscribers.' }
