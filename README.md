@@ -48,6 +48,10 @@ Internal traffic: `channels_30d.csv` has an `internal` column (yes/no). Sessions
 
 A scheduled task rewrites these files every Monday morning; the page reads them when it opens. They feed the Overview's new-vs-returning card and the Site tab in At a glance.
 
+### AI assistant referrals (monthly)
+
+`data/ga4/ai_referrals.csv` holds one row per month: `month`, `sessions`, `users`, `by_source` (e.g. "ChatGPT 5; Gemini 2") and `pulled`. Sessions are GA4 sessions whose `sessionSource` contains an AI assistant (chatgpt, openai, gemini, bard, perplexity, claude, anthropic, copilot, deepseek, grok, meta.ai, mistral, you.com, phind), matched on source and not medium, so ChatGPT visits tagged `organic` still count; the ATM Channels group's AI Assistant bucket misses those. Months with none get a row with 0. The Overview scorecards show the last month in the file against the average of the three before it. The figure is a floor: many clicks from AI apps arrive with no referrer and count as Direct. The monthly close-out task adds the month just closed.
+
 ## LinkedIn, Instagram and YouTube (daily)
 
 `data/sm/` holds the platform figures read through Supermetrics (LinkedIn Pages account 105562357, Instagram Insights 17841471383675991, YouTube channel UCWvL_mFJEBQBEtnT5INEgIQ). A scheduled task adds the newest days every morning with `tools/sm_upsert.py`, which merges new rows by key and never drops old ones.

@@ -174,6 +174,16 @@ function render(S) {
   setHTML('a-bench-tiles', tiles.map(([v, k, d]) => `<div class="tile"><div class="v mono">${esc(v)}</div><div class="k">${esc(k)}</div><div class="d">${d}</div></div>`).join(''));
   const proxy = MOk.find(k => MO[k].proxy);
   setHTML('a-bench-note', `${Hn} ${Hm.slice(0, 4)} is the last full month in the daily sheet; the benchmark is the three months before it, so this row moves forward on its own each month. LinkedIn per-post reach = monthly organic impressions ÷ (days × ${CAD} posts/day).${proxy ? ` From ${monthName(proxy)} on, LinkedIn monthly engagement is summed from posts published that month; earlier months use LinkedIn's Highlights totals.` : ''} Sources: LinkedIn page analytics, Meta Business Suite, YouTube Studio.`);
+  // AI assistant referrals (GA4 sessions from ChatGPT, Gemini, Perplexity, Claude, Copilot and others, matched on source), monthly file data/ga4/ai_referrals.csv
+  fetch(`data/ga4/ai_referrals.csv?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+    const rows = t.trim().split('\n').slice(1).map(l => l.split(',')).filter(c => /^\d{4}-\d{2}$/.test(c[0])).map(c => ({ k: c[0], s: +c[1], src: c[3] || '' })).sort((a, b) => a.k < b.k ? -1 : 1);
+    if (!rows.length) return;
+    const h = rows.at(-1), b3 = rows.filter(m => m.k < h.k).slice(-3), bAvg = b3.length ? mean(b3.map(m => m.s)) : null;
+    const d = `${pc(h.s, bAvg || null)} ${esc(`(${bAvg == null ? '—' : bAvg.toFixed(1)}/mo, ${span(b3.map(m => m.k))})`)}${h.src ? ` · ${esc(h.src)}` : ''}`;
+    const el = document.getElementById('a-bench-tiles'); if (!el || el.querySelector('[data-ai]')) return;
+    el.insertAdjacentHTML('beforeend', `<div class="tile" data-ai="1"><div class="v mono">${full(h.s)}</div><div class="k">${esc(`AI assistant sessions on atm.media, ${monthName(h.k)}`)}</div><div class="d">${d}</div></div>`);
+    const n = document.getElementById('a-bench-note'); if (n) n.insertAdjacentHTML('beforeend', ` AI assistant sessions are GA4 sessions whose source is an AI assistant (chatgpt.com, gemini.google.com, Perplexity, Claude, Copilot and others), matched on source so mis-tagged mediums still count. It is a floor: many clicks from AI apps arrive with no referrer and count as Direct. Refreshed with the monthly close-out.`);
+  }).catch(() => {});
 
   /* ===== executives featured (Executives section) ===== */
   (function () {
