@@ -21,10 +21,10 @@
  "s-ga": {
   "section_headline": "Where November sits in the year",
   "card_title": "atm.media sessions per month (GA4)",
-  "card_subtitle_as_published": "Sessions.",
-  "commentary_as_published": "Sessions held near October's level (12,719 against 13,141) as a new email source replaced Awards voting. 7,116 sessions came from listmonk, 4,320 of them to one Culture Hive Media Group episode page; without them, sessions were 5,603, level with October's 5,612 outside voting. Episode page views rose 158% to 9,145.",
-  "data_vintage": "Dec 1 2026 full-month pull (Nov 1-30 window)",
-  "source_platform_and_window": "Oct and Nov: GA4 489265998 via Supermetrics (America/New_York), pulled Dec 1 2026, full months. Earlier months: GA4 native reports."
+  "card_subtitle_as_published": "Sessions, leaving out email visits that look automated (from September).",
+  "commentary_as_published": "Sessions fell 46.5% from October (6,920 against 12,939) once Awards voting ended on Oct 30. The 5,780 November email visits that look automated are left out: mail security scanners opening every link as each listmonk send arrived, about a second each, mostly from cloud data-center towns. 4,330 of them landed on one Culture Hive Media Group episode page on Nov 25 to 27, probably Culture Hive distributing the episode. Episode page views rose 17.0% to 3,945 (9,145 with the flagged visits).",
+  "data_vintage": "Dec 1 2026 full-month pull (Nov 1-30 window); re-read Dec 4 2026 with automated email visits left out",
+  "source_platform_and_window": "Sep, Oct and Nov: GA4 489265998 via Supermetrics (America/New_York), re-pulled Dec 4 2026, full months, less the email visits data/ga4/email_flags.csv flags as automated (194 in September, 202 in October, 5,780 in November). GA4 revised November's raw sessions from 12,719 (Dec 1) to 12,700 (Dec 4). Earlier months: GA4 native reports, not checked for automated visits."
  },
  "s-nl": {
   "section_headline": "Where November sits in the year",
