@@ -1,45 +1,41 @@
 source_medium,new_vs_returning,sessions,users
-listmonk / owned_audience,new,5304,5376
-beehiiv / owned_audience,new,1805,1809
-listmonk / newsletter,new,1769,1771
-atm-media.beehiiv.com / newsletter,new,1264,1267
-(direct) / (none),new,807,809
-linkedin / organic_social,new,214,214
-google / organic,new,144,144
-google / organic,returning,125,79
-linkedin / organic_social,returning,93,27
-atm-media / newsletter,new,77,77
-beehiiv / owned_audience,returning,77,67
-(direct) / (none),returning,75,45
-linkedin / partner_social,returning,71,17
-atm-media.beehiiv.com / newsletter,returning,64,49
-ig / social,new,50,51
-meta / organic_social,new,48,48
-meta / organic_social,returning,37,5
-linkedin.com / referral,new,35,35
-linkedin / partner_social,new,31,31
-(direct) / (none),(not set),30,23
-linkedin / organic_social,(not set),29,16
+listmonk / owned_audience,new,5100,5158
+beehiiv / owned_audience,new,2139,2142
+listmonk / newsletter,new,1642,1644
+(direct) / (none),new,916,916
+atm-media.beehiiv.com / newsletter,new,377,376
+linkedin / organic_social,new,222,223
+google / organic,new,102,102
+beehiiv / owned_audience,returning,78,64
+linkedin / organic_social,returning,64,32
+google / organic,returning,52,34
+linkedin / partner_social,returning,50,12
+(direct) / (none),returning,49,21
+ig / social,new,46,46
+meta / organic_social,new,37,37
+linkedin / organic_social,(not set),33,15
+linkedin / partner_social,new,30,30
+meta / organic_social,returning,27,4
+linkedin.com / referral,new,22,22
 hs_email / email,new,21,21
-meta / organic_social,(not set),21,4
-google / organic,(not set),13,10
-linkedin / partner_social,(not set),13,9
-bing / organic,new,12,12
-linkedin.com / referral,returning,11,9
-m.facebook.com / referral,new,10,10
+meta / organic_social,(not set),19,4
+atm-media.beehiiv.com / newsletter,returning,16,15
+(direct) / (none),(not set),15,9
+google / organic,(not set),12,9
+m.facebook.com / referral,new,11,11
+bing / organic,new,10,10
+atm-media.beehiiv.com / referral,new,9,9
 beehiiv / owned_audience,(not set),9,6
-meta / organic,new,9,9
 youtube.com / referral,new,9,9
 (not set),new,8,8
-atm-media.beehiiv.com / referral,returning,7,4
-teams.public.onecdn.static.microsoft / referral,(not set),7,5
-linkedin.com / referral,(not set),5,4
-teams.public.onecdn.static.microsoft / referral,returning,5,4
-atm-media.beehiiv.com / newsletter,(not set),4,3
-atm-media.beehiiv.com / referral,new,4,4
-yahoo / organic,(not set),4,1
-yahoo / organic,returning,4,1
-aaf.org / referral,new,3,3
-danielreji21-atmmedia.editor.wix.com / referral,returning,3,2
+bing / organic,returning,7,2
+linkedin / partner_social,(not set),7,5
+chatgpt.com / ai-assistant,new,5,5
+teams.public.onecdn.static.microsoft / referral,(not set),5,2
+linkedin.com / referral,returning,4,4
+meta / organic,new,4,4
+atm-media.beehiiv.com / referral,returning,3,2
+chatgpt.com / ai-assistant,returning,3,1
 l.instagram.com / referral,new,3,3
-teams.public.onecdn.static.microsoft / referral,new,3,3
+linkedin.com / referral,(not set),3,3
+lnkd.in / referral,new,3,3
