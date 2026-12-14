@@ -1,8 +1,8 @@
 event,count,marked_key_event
-page_view,12479,yes
-session_start,11409,yes
-first_visit,10941,yes
-user_engagement,3416,yes
-click,1784,yes
-scroll,809,yes
-form_start,3,yes
+page_view,13099,yes
+session_start,12086,yes
+first_visit,11572,yes
+user_engagement,3326,yes
+click,1431,yes
+scroll,1013,yes
+form_start,1,yes
