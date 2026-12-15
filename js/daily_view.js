@@ -1,6 +1,11 @@
 window.ATMApplyAsOf = () => {
   const e = document.querySelector('[data-k="header.eyebrow"]');
-  if (e && window.ATMDailyAsOf) e.innerHTML = e.innerHTML.replace(/daily figures through [A-Z][a-z]{2} \d{1,2}/i, 'daily figures through ' + window.ATMDailyAsOf);
+  if (!e || !window.ATMDailyAsOf) return;
+  // the header carries one date: the newest day of daily data, set here whatever the text file says.
+  // Any hand-typed "updated ..." or "daily figures ..." part is replaced, so the header never goes stale.
+  const parts = e.innerHTML.split(' · ').filter(x => !/^(updated|analysis written|daily figures)\b/i.test(x.trim()));
+  parts.splice(1, 0, 'daily figures through ' + window.ATMDailyAsOf);
+  e.innerHTML = parts.join(' · ');
 };
 /* Daily social sections of the ATM Audience Dashboard.
    Reads Hannah's sheet through ATMDaily and draws with the scorecard's chart code (ATMChart),
