@@ -1,40 +1,42 @@
 source_medium,new_vs_returning,sessions,users
-listmonk / owned_audience,new,5007,5015
-beehiiv / owned_audience,new,2024,2026
-(direct) / (none),new,2016,2021
-listmonk / newsletter,new,1188,1192
-atm-media.beehiiv.com / newsletter,new,361,361
-linkedin / organic_social,new,274,275
-google / organic,new,117,117
-beehiiv / owned_audience,returning,88,71
-linkedin / organic_social,returning,84,47
-meta / organic_social,new,60,60
-google / organic,returning,53,34
-(direct) / (none),returning,52,20
-linkedin / partner_social,returning,50,12
-ig / social,new,49,49
-meta / organic_social,returning,40,5
-linkedin / organic_social,(not set),32,17
-linkedin / partner_social,new,28,28
-linkedin.com / referral,new,26,26
-(direct) / (none),(not set),23,9
-hs_email / email,new,21,21
-meta / organic_social,(not set),16,3
-atm-media.beehiiv.com / newsletter,returning,14,12
-google / organic,(not set),13,11
-m.facebook.com / referral,new,13,13
-beehiiv / owned_audience,(not set),12,6
-bing / organic,new,9,9
-meta / organic,new,9,9
-atm-media.beehiiv.com / referral,new,8,8
+listmonk / owned_audience,new,5876,5817
+(direct) / (none),new,2543,2551
+beehiiv / owned_audience,new,865,870
+listmonk / newsletter,new,260,260
+linkedin / organic_social,new,231,231
+atm-media.beehiiv.com / newsletter,new,216,216
+google / organic,new,133,133
+google / organic,returning,74,43
+linkedin / organic_social,returning,70,45
+(direct) / (none),returning,61,22
+meta / organic_social,new,57,57
+beehiiv / owned_audience,returning,55,31
+ig / social,new,52,52
+linkedin / partner_social,returning,42,13
+meta / organic_social,returning,37,5
+linkedin / organic_social,(not set),30,19
+(direct) / (none),(not set),28,10
+bing / organic,new,24,24
+linkedin / partner_social,new,24,24
+linkedin.com / referral,new,21,21
+beehiiv / owned_audience,(not set),19,9
+google / organic,(not set),14,10
+meta / organic_social,(not set),14,3
+m.facebook.com / referral,new,11,11
+meta / organic,new,11,11
+chatgpt.com / ai-assistant,new,10,10
+atm-media.beehiiv.com / newsletter,returning,8,6
 bing / organic,returning,7,2
-chatgpt.com / ai-assistant,new,7,7
-(not set),new,6,6
+linkedin.com / referral,returning,7,6
+atm-media.beehiiv.com / referral,new,6,6
 mail.google.com / referral,new,6,6
 teams.public.onecdn.static.microsoft / referral,(not set),6,3
-linkedin.com / referral,returning,5,5
-l.instagram.com / referral,new,4,4
-linkedin / partner_social,(not set),4,3
-t.co / referral,new,4,4
+t.co / referral,new,5,5
+bing / organic,(not set),4,3
+ig / social,returning,4,4
+linkedin / partner_social,(not set),4,4
 (not set),returning,3,3
+chatgpt.com / ai-assistant,returning,3,3
+l.instagram.com / referral,new,3,3
 lnkd.in / referral,new,3,3
+outlook.cloud.microsoft / referral,new,3,3
