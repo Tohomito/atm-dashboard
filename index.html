@@ -52,6 +52,21 @@ body:not([data-view="briefings"]) .brief-view{display:none}
 .brief-tabs button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 .brief-intro{max-width:80ch;color:var(--ink2);margin:0 0 14px}
 .brief-h{margin:22px 0 10px;font-size:16px}
+.coming-list{display:grid;gap:12px}
+.coming-card{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:start}
+.coming-card h3{margin:0 0 4px}.coming-card p{margin:6px 0 0;max-width:80ch}
+.coming-when{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink2);padding-top:2px}
+.coming-ov .chip{display:inline-flex;align-items:center;gap:5px;margin:2px 2px 0 0}.coming-ov .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.coming-ov .chip.on{background:var(--ink);color:var(--surface)}
+.coming-warn{color:var(--ink2);font-size:13px;border-left:3px solid var(--warn);padding-left:10px}
+.coming-card .copy-btn{margin-top:10px}.coming-later{margin-top:4px}
+@media (max-width:640px){.coming-card{grid-template-columns:1fr;gap:4px}}
+.rm-scroll svg{display:block;width:100%;min-width:760px;height:auto;font:12px -apple-system,BlinkMacSystemFont,sans-serif}
+.rm-month{fill:var(--ink2);font-size:12px}.rm-lane{fill:var(--ink);font-weight:600;font-size:12.5px}.rm-lane.small{font-weight:400;fill:var(--muted);font-size:11px}
+.rm-grid{stroke:var(--grid)}.rm-rule{stroke:var(--grid)}.rm-now{stroke:var(--ink);stroke-dasharray:3 3}
+.rm-bar{fill-opacity:.25;stroke-width:1.2}.rm-bar.idea{fill-opacity:.06;stroke-dasharray:4 3}
+.rm-name{fill:var(--ink);font-size:11.5px}
+.rm-hot{fill:var(--ink)}.rm-hot.h1{fill-opacity:.2}.rm-hot.h2{fill-opacity:.4}.rm-hot.h3{fill-opacity:.7}.rm-hot.h4{fill-opacity:1}.fnote.rm-wrap{max-width:none}.rm-bar.pt{fill-opacity:1}.rm-bar.pt.idea{fill-opacity:0;stroke-dasharray:none}
 .brief-list{display:grid;gap:14px}
 .brief-card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
 .brief-card h3{margin:0 0 6px}
@@ -401,6 +416,10 @@ a{color:var(--ink)}
 <button id="pf-clear" type="button">Clear</button>
 </div>
 <p class="sub" id="pf-scope"></p>
+<h3 class="brief-h">Coming up</h3>
+<p class="sub" style="max-width:80ch;margin-top:0">Events in the next 90 days, what ATM has on the roadmap at the same time, and the partners each one fits. Follows the partner and industry filters. From the ATM Optimization Roadmap, refreshed with the weekly briefing.</p>
+<div class="coming-list" id="pp-coming"><p class="dim">Loading the roadmap…</p></div>
+<details class="fnote rm-wrap" open><summary>The year ahead on the roadmap</summary><p class="sub" style="margin:6px 0 8px">One lane per type; diamonds are events of five days or less. Dashed or hollow marks are Idea Bank items. The top strip marks the weeks an event runs: the darker the week, the more other types run alongside it. Items running six months or longer, and process work, are left out. Hover a mark for its dates.</p><div class="tblwrap rm-scroll" id="pp-map"><p class="dim">Loading the roadmap…</p></div></details>
 <div class="grid three proof-grid"><div class="card proof" id="pp-audience"></div><div class="card proof" id="pp-content"></div><div class="card proof" id="pp-amp"></div></div>
 <div class="card" style="margin-top:18px"><div class="head"><h3 id="pp-top-title">Top posts, all of ATM</h3><div class="seg" data-for="pptop" role="group"><button aria-pressed="true" data-v="all" type="button">All time</button><button aria-pressed="false" data-v="30" type="button">30 days</button></div></div><p class="sub" id="pp-top-sub"></p><div class="tblwrap tall"><table class="posts" id="pp-top"></table></div></div>
 <details class="fnote"><summary>How these are worked out</summary><p>Posts from May 21 on, LinkedIn and Instagram. Partner and industry come from data/companies.csv, which maps each company named in a post to its parent partner and an industry; edit it to regroup. Series means ATM's nine defined series (On The Record, Insider Scoop, Trend Watch, Masterclass Off Duty, Brand Digest, Media Diet, The Heart Beat, Newsroom, Industry Movers &amp; Shakers). Series and partner come first from the ATM Kitchen board (data/board_tags.csv), matching each post to its board item by post link, or by live date and the guest's name; otherwise from the post's tag or its text. Moment Maker, client series, the Awards, Moments That Matter (long-form event coverage and its teasers) and Events (other social cuts from events) are programs, not series: filter client work by partner. Launch coverage, such as Stagwell or datafuelX, counts as Newsroom. The strongest example is the post with the highest reach against its channel's median, among posts at or above the median engagement rate (a post that reached far with little engagement is usually boosted). Repost lift is from September's repost tracking, the only month recorded so far. A partner profile shows who appeared (titles from the ATM Kitchen board and post copy), how many of its posts beat ATM's median, and its posts by month. A series profile shows the run, whether reach is rising (later half against earlier half), and how it compares with all other posts. An industry profile shows its share of posts, its top partners and the seniority of its guests. When more than one filter is set, the partner profile wins, then the series profile.</p></details>
@@ -1010,7 +1029,7 @@ document.addEventListener('DOMContentLoaded',window.ATMReletter);</script>
 <script src="js/tags.js?v=20261031153500"></script>
 <script src="js/glance.js?v=20261203162552"></script>
 <script src="js/carousel.js?v=20261030113517"></script>
-<script src="js/briefings.js?v=20261201113601"></script>
+<script src="js/briefings.js?v=20261222160000"></script>
 <script src="js/mistags.js?v=20261030113517"></script>
 <script src="js/video.js?v=20261203162552"></script>
 <script id="baseline-fold-js">(function(){function openFor(h){if(!h||h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;var d=t.closest(".baseline-fold")||t.querySelector(":scope>.baseline-fold");if(d&&!d.open){d.open=true;setTimeout(function(){t.scrollIntoView();},0);}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(a)openFor(a.getAttribute("href"));});window.addEventListener("hashchange",function(){openFor(location.hash);});if(location.hash)window.addEventListener("load",function(){openFor(location.hash);});})();</script>

@@ -83,6 +83,13 @@ Client and partner proof is worked out on the page from the posts. A post is tag
 
 Series callouts: the At a glance list adds a line only when a series stands out in the chosen time frame and channel (LinkedIn, Instagram or all). A series needs 3+ posts, a median post at 1.5x or more (running ahead) or 0.6x or less (lagging) of the median post on its channel in the same window, and two-thirds of its posts on that side. Series per post come from `js/tags.js` (board tags first). Each callout links to the series profile in Briefings.
 
+## Coming up and the year ahead (Briefings, Client and partner proof)
+
+"Coming up" lists the events in the next 90 days, what else ATM has on the roadmap that week, and the partners each event fits, with a Copy pitch button. It follows the Partner and Industry filters: pick Disney and only the events that fit Disney show. Below it, "The year ahead on the roadmap" draws every dated roadmap item from this month through the same month next year, one lane per Type (Campaign, Content, Platform, Measurement, Paid ads, Event), Idea Bank items dashed. Its top strip marks the weeks an event runs, darker the more other types run alongside it. Items running longer than 180 days and process work are left out of both, as background. A Measurement test that runs through an event gets a "read with care" line on the event's card.
+
+- `data/roadmap.csv`: the ATM Optimization Roadmap (monday board 18437816926), Idea Bank, Scheduled and Running items. `tools/roadmap.py` refreshes it from a read-only export of the board (get_board_items_page with includeColumns and columnIds `color_mm8m6er`, `color_mm8mmdr1`, `dropdown_mm8m4zzj`, `timerange_mm8m47wc`, `text_mm8mwdmp`, limit 500): `python3 -I tools/roadmap.py <export.json>`. The Monday briefing task runs it alongside `tools/board_tags.py`. An event with no Timeline yet shows as "dates to come"; the team adds dates on the board when they are announced (Matthew, Dec 22).
+- `data/event_fit.csv`: per event item (`item_id`), the partners it fits (`;`-separated, spelled as in the Partner field and `data/companies.csv`) and one pitch line. Add a row when an event is added to the roadmap. Project counts on the partner chips come from `data/board_tags.csv`.
+
 ## Brand theme
 
 The page follows ATM's 2026 brand guidelines. `assets/brand.css` sets the brand palette, Montserrat and the black brand bar, and is layered over the token block by `tools/build_unified.py`. The build also swaps the old fonts (Archivo, IBM Plex) for Montserrat. Channel colours come from the logo's approved backgrounds: LinkedIn blue, Instagram magenta, newsletter green, YouTube red. `assets/atm-logo-white.png` and `assets/wave.jpg` come from the guidelines PDF.
