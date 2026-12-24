@@ -52,16 +52,31 @@ body:not([data-view="briefings"]) .brief-view{display:none}
 .brief-tabs button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 .brief-intro{max-width:80ch;color:var(--ink2);margin:0 0 14px}
 .brief-h{margin:22px 0 10px;font-size:16px}
-.coming-list{display:grid;gap:12px}
+.coming-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}.coming-list>p{grid-column:1/-1}
 .coming-card{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:start}
 .coming-card h3{margin:0 0 4px}.coming-card p{margin:6px 0 0;max-width:80ch}
 .coming-when{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink2);padding-top:2px}
 .coming-ov .chip{display:inline-flex;align-items:center;gap:5px;margin:2px 2px 0 0}.coming-ov .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .coming-ov .chip.on{background:var(--ink);color:var(--surface)}
 .coming-warn{color:var(--ink2);font-size:13px;border-left:3px solid var(--warn);padding-left:10px}
-.coming-card .copy-btn{margin-top:10px}.coming-later{margin-top:4px}
+.coming-card .copy-btn{margin-top:10px}.coming-ov{margin:6px 0 0}.ov-more{font:inherit;font-size:12.5px;background:none;border:0;padding:0 2px;color:var(--s1);text-decoration:underline;cursor:pointer}.ov-more:focus-visible{outline:2px solid var(--s1)}.pitch-note{margin:6px 0 0}.rm-sep{stroke:var(--ink2);stroke-opacity:.35}.coming-later{margin-top:4px}
 @media (max-width:640px){.coming-card{grid-template-columns:1fr;gap:4px}}
-.rm-scroll svg{display:block;width:100%;min-width:760px;height:auto;font:12px -apple-system,BlinkMacSystemFont,sans-serif}
+.rm-split{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);gap:18px;align-items:start}
+@media (max-width:1000px){.rm-split{grid-template-columns:minmax(0,1fr)}}
+.rm-cal .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.rm-cal h3{margin:0}
+.rm-scroll{overflow-x:auto}.rm-scroll svg{display:block;font:12px -apple-system,BlinkMacSystemFont,sans-serif}
+.rm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--grid);font-size:12.5px;color:var(--ink2)}
+.rm-legend span{display:inline-flex;align-items:center;gap:6px}.rm-legend b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rm-legend i{width:18px;height:10px;border-radius:5px;display:inline-block;border:1.2px solid currentColor}
+.rm-legend i.dash{border-style:dashed;background:none!important}.rm-legend i.dia{width:9px;height:9px;border-radius:0;transform:rotate(45deg);margin:0 4px}.rm-legend i.now{width:0;height:12px;border:0;border-left:1.5px dashed var(--ink);border-radius:0}.rm-legend i.hot{border:0;border-radius:2px;background:var(--ink);opacity:.55}
+.rm-side .brief-h.first{margin-top:0}
+.exp-list{display:grid;gap:10px}
+.exp-card{padding:12px 14px}.exp-card h4{margin:0 0 6px;font-size:14.5px;line-height:1.35}.exp-card .k{font:600 11px "Montserrat",sans-serif;color:var(--s1);letter-spacing:.04em;margin-right:6px}
+.exp-card .brief-measure{margin:6px 0 0;color:var(--ink2);font-size:13px;border-left:3px solid var(--s1);padding-left:9px}
+.exp-card .owner{margin:6px 0 0;font-size:12.5px;color:var(--muted)}.exp-card details{margin-top:6px;font-size:13px}.exp-card details p{margin:6px 0 0}
+.rm-soon ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rm-soon li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:8px;font-size:13.5px}
+.rm-soon li i{width:10px;height:10px;border-radius:50%;margin-top:4px}.rm-soon .when{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.brief-moved{margin:14px 0 0}
 .rm-month{fill:var(--ink2);font-size:12px}.rm-lane{fill:var(--ink);font-weight:600;font-size:12.5px}.rm-lane.small{font-weight:400;fill:var(--muted);font-size:11px}
 .rm-grid{stroke:var(--grid)}.rm-rule{stroke:var(--grid)}.rm-now{stroke:var(--ink);stroke-dasharray:3 3}
 .rm-bar{fill-opacity:.25;stroke-width:1.2}.rm-bar.idea{fill-opacity:.06;stroke-dasharray:4 3}
@@ -310,7 +325,7 @@ a{color:var(--ink)}
 <div class="guide-head"><h2 id="guide-title">How to use this dashboard</h2><button aria-label="Close the guide" class="guide-close" type="button">×</button></div>
 <div class="guide-body">
 <h3>Three views</h3>
-<p><b>Data &amp; insights</b> (the default) shows the numbers. <b>Briefings</b> holds two short reads: this week's editorial decisions (patterns, supporting posts and two experiments) and client and partner proof (proof points you can filter by partner, series, industry or subject (the person interviewed), with a table of top posts and copy into a pitch). <b>Actions</b> shows what to do: ranked priorities, steps to catch posts tagged to the wrong page, setup tasks, and tracking and site fixes. Switch with the buttons at the top left. Links ending #actions or #briefings/proof open a view directly.</p>
+<p><b>Data &amp; insights</b> (the default) shows the numbers. <b>Briefings</b> holds three short reads: this week's editorial decisions (patterns and supporting posts), the roadmap and experiments (the ATM Optimization Roadmap as one calendar beside the week's two experiments) and client and partner proof (proof points you can filter by partner, series, industry or subject (the person interviewed), with a table of top posts and copy into a pitch). <b>Actions</b> shows what to do: ranked priorities, steps to catch posts tagged to the wrong page, setup tasks, and tracking and site fixes. Switch with the buttons at the top left. Links ending #actions or #briefings/proof open a view directly.</p>
 <h3>Reading the page, top to bottom</h3>
 <ul>
 <li><b>Overview:</b> total audience, site traffic, new against returning visitors, and the scorecards. Each scorecard compares the last full month with the three months before it: <span class="chg up">▲ green</span> is better, <span class="chg down">▼ red</span> is worse.</li>
@@ -383,17 +398,17 @@ a{color:var(--ink)}
 <div class="card"><h3>Setup tasks</h3><p class="sub">Access and data-connection work for the dashboard itself, mostly followed up by Matt. Each names an owner.</p><div class="plays" id="setup-actions"></div></div></div>
 </section>
 <section class="brief-view" data-added="" id="briefings">
-<div class="sec-head"><span class="eyebrow" id="brief-eyebrow">Briefings</span><h2>Two short reads, one for each job</h2><p>Each briefing keeps to what its reader needs. The editorial briefing and the record of past tests are rewritten every Monday; proof points update when the page opens.</p></div>
+<div class="sec-head"><span class="eyebrow" id="brief-eyebrow">Briefings</span><h2>Three short reads, one for each job</h2><p>Each briefing keeps to what its reader needs. The editorial briefing, the experiments, the roadmap and the record of past tests are rewritten every Monday; proof points update when the page opens.</p></div>
 <div aria-label="Briefings" class="brief-tabs" id="brief-tabs" role="tablist">
 <button aria-selected="true" data-b="editorial" role="tab" type="button">This week's editorial decisions</button>
+<button aria-selected="false" data-b="roadmap" role="tab" type="button">Roadmap and experiments</button>
 <button aria-selected="false" data-b="proof" role="tab" type="button">Client and partner proof</button>
 </div>
 <div class="brief-panel" id="brief-editorial" role="tabpanel">
 <p class="brief-intro" id="brief-editorial-meta"></p>
 <h3 class="brief-h">Three patterns worth acting on</h3>
 <div class="brief-list" id="brief-patterns"></div>
-<h3 class="brief-h">Two experiments for next week</h3>
-<div class="grid two" id="brief-experiments"></div>
+<p class="sub brief-moved">This week's two experiments sit beside the roadmap calendar on <a href="#briefings/roadmap" data-btab="roadmap">Roadmap and experiments</a>.</p>
 <h3 class="brief-h">How the series and programs compare</h3>
 <p class="sub" style="max-width:80ch;margin-top:0">Every series and program side by side on reach, engagement, comments and reposts, worked out live from the post data.</p>
 <div id="brief-series"></div>
@@ -404,6 +419,21 @@ a{color:var(--ink)}
 <div aria-label="Filter tests" class="seg test-seg" id="test-seg" role="group"></div>
 <div id="brief-tests"></div>
 <p class="sub" id="brief-editorial-note" style="margin-top:12px;max-width:80ch"></p>
+</div>
+<div class="brief-panel" hidden="" id="brief-roadmap" role="tabpanel">
+<div class="rm-split">
+<div class="card rm-cal"><div class="head"><h3 id="rm-title">On the roadmap</h3><div aria-label="Months shown" class="seg" id="rm-seg" role="group"><button aria-pressed="false" data-m="3" type="button">3 months</button><button aria-pressed="true" data-m="6" type="button">6 months</button><button aria-pressed="false" data-m="12" type="button">12 months</button></div></div>
+<div class="rm-scroll" id="rm-map"><p class="dim">Loading the roadmap…</p></div>
+<div class="rm-legend" id="rm-legend"></div>
+</div>
+<div class="rm-side">
+<h3 class="brief-h first">Try this week</h3>
+<div class="exp-list" id="brief-experiments"><p class="dim">Loading this week's experiments…</p></div>
+<h3 class="brief-h">Optimizations starting in the next 30 days</h3>
+<div class="rm-soon" id="rm-soon"><p class="dim">Loading the roadmap…</p></div>
+</div>
+</div>
+<details class="fnote"><summary>How the calendar is drawn</summary><p>Every dated item on the ATM Optimization Roadmap (monday) with status Idea Bank, Scheduled or Running, on one shared timeline, coloured by type. Events sit in the top rows, everything else below them. An event with no dates on the board yet shows last year's dates moved to the same weekdays, marked (est.), until the team adds real dates on the board. Items of five days or less are diamonds; Idea Bank items are dashed or hollow. The strip above the months marks the weeks an event runs, darker the more other types run that week. Items running longer than six months, and process work, are left off the calendar as background; process work still shows in the list beside it. Hover a mark for its dates. The experiments come from the weekly editorial briefing. Both refresh every Monday.</p></details>
 </div>
 <div class="brief-panel" hidden="" id="brief-proof" role="tabpanel">
 <p class="brief-intro">Proof points for a pitch or renewal. With no filter, three for ATM as a whole: who the audience is, a piece of content that worked, and what partners add when they share it. Pick a partner, series or industry to get a profile of it instead. Each point names its source and can be copied as written.</p>
@@ -417,9 +447,8 @@ a{color:var(--ink)}
 </div>
 <p class="sub" id="pf-scope"></p>
 <h3 class="brief-h">Coming up</h3>
-<p class="sub" style="max-width:80ch;margin-top:0">Events in the next 90 days, what ATM has on the roadmap at the same time, and the partners each one fits. Follows the partner and industry filters. From the ATM Optimization Roadmap, refreshed with the weekly briefing.</p>
+<p class="sub" style="max-width:80ch;margin-top:0">Events in the next 90 days, what ATM has on the roadmap at the same time, and the partners each one fits. Build a pitch opens a Claude chat with the event, the roadmap around it and each partner's record on ATM. Follows the partner and industry filters. From the ATM Optimization Roadmap, refreshed with the weekly briefing.</p>
 <div class="coming-list" id="pp-coming"><p class="dim">Loading the roadmap…</p></div>
-<details class="fnote rm-wrap" open><summary>The year ahead on the roadmap</summary><p class="sub" style="margin:6px 0 8px">One lane per type; diamonds are events of five days or less. Dashed or hollow marks are Idea Bank items. The top strip marks the weeks an event runs: the darker the week, the more other types run alongside it. Items running six months or longer, and process work, are left out. Hover a mark for its dates.</p><div class="tblwrap rm-scroll" id="pp-map"><p class="dim">Loading the roadmap…</p></div></details>
 <div class="grid three proof-grid"><div class="card proof" id="pp-audience"></div><div class="card proof" id="pp-content"></div><div class="card proof" id="pp-amp"></div></div>
 <div class="card" style="margin-top:18px"><div class="head"><h3 id="pp-top-title">Top posts, all of ATM</h3><div class="seg" data-for="pptop" role="group"><button aria-pressed="true" data-v="all" type="button">All time</button><button aria-pressed="false" data-v="30" type="button">30 days</button></div></div><p class="sub" id="pp-top-sub"></p><div class="tblwrap tall"><table class="posts" id="pp-top"></table></div></div>
 <details class="fnote"><summary>How these are worked out</summary><p>Posts from May 21 on, LinkedIn and Instagram. Partner and industry come from data/companies.csv, which maps each company named in a post to its parent partner and an industry; edit it to regroup. Series means ATM's nine defined series (On The Record, Insider Scoop, Trend Watch, Masterclass Off Duty, Brand Digest, Media Diet, The Heart Beat, Newsroom, Industry Movers &amp; Shakers). Series and partner come first from the ATM Kitchen board (data/board_tags.csv), matching each post to its board item by post link, or by live date and the guest's name; otherwise from the post's tag or its text. Moment Maker, client series, the Awards, Moments That Matter (long-form event coverage and its teasers) and Events (other social cuts from events) are programs, not series: filter client work by partner. Launch coverage, such as Stagwell or datafuelX, counts as Newsroom. The strongest example is the post with the highest reach against its channel's median, among posts at or above the median engagement rate (a post that reached far with little engagement is usually boosted). Repost lift is from September's repost tracking, the only month recorded so far. A partner profile shows who appeared (titles from the ATM Kitchen board and post copy), how many of its posts beat ATM's median, and its posts by month. A series profile shows the run, whether reach is rising (later half against earlier half), and how it compares with all other posts. An industry profile shows its share of posts, its top partners and the seniority of its guests. When more than one filter is set, the partner profile wins, then the series profile.</p></details>
@@ -1029,7 +1058,7 @@ document.addEventListener('DOMContentLoaded',window.ATMReletter);</script>
 <script src="js/tags.js?v=20261031153500"></script>
 <script src="js/glance.js?v=20261203162552"></script>
 <script src="js/carousel.js?v=20261030113517"></script>
-<script src="js/briefings.js?v=20261222160000"></script>
+<script src="js/briefings.js?v=20261224130000"></script>
 <script src="js/mistags.js?v=20261030113517"></script>
 <script src="js/video.js?v=20261203162552"></script>
 <script id="baseline-fold-js">(function(){function openFor(h){if(!h||h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;var d=t.closest(".baseline-fold")||t.querySelector(":scope>.baseline-fold");if(d&&!d.open){d.open=true;setTimeout(function(){t.scrollIntoView();},0);}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(a)openFor(a.getAttribute("href"));});window.addEventListener("hashchange",function(){openFor(location.hash);});if(location.hash)window.addEventListener("load",function(){openFor(location.hash);});})();</script>
