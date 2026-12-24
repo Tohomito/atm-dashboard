@@ -100,6 +100,7 @@ function editorial(B, S) {
 }
 
 /* ---------- client and partner proof ---------- */
+let TAGGED = { posts: [], med: {} };
 function proof(S, companies, syn, senior, func, execs, board = [], subjects = []) {
   const tag = tagger(companies), btag = boardTagger(board, companies);
   const ALL = S.POSTS.map(p => { const b = btag(p); const t = tag(p); return Object.assign({}, p, t, { seriesName: seriesOf(p) }, b, b.partners && !b.industry && t.industry ? { industry: t.industry } : {}); });
@@ -123,6 +124,7 @@ function proof(S, companies, syn, senior, func, execs, board = [], subjects = []
   fill('pf-partner', count('partners'), 'partners'); fill('pf-series', count('seriesName'), 'series'); fill('pf-industry', count('industry'), 'industries'); fill('pf-subject', count('subject'), 'subjects');
   const chMed = ch => median(ALL.filter(p => p.ch === ch).map(p => p.reach)), erMed = ch => median(ALL.filter(p => p.ch === ch).map(p => p.er));
   const MED = { LinkedIn: chMed('LinkedIn'), Instagram: chMed('Instagram') }, ERM = { LinkedIn: erMed('LinkedIn'), Instagram: erMed('Instagram') };
+  TAGGED = { posts: ALL, med: MED }; // the Coming up cards' Build a pitch reads each partner's record from these
 
   // audience composition from the September LinkedIn page read
   const pctOf = (rows, re) => rows.filter(r => re.test(r.label)).reduce((s, r) => s + (parseFloat(r.value) || 0), 0);
@@ -486,7 +488,35 @@ const ALWAYS_ON = 180; // items running longer than this many days are backgroun
 const shortName = s => cut(String(s).replace(/^(EVENT|SERIES|CLIENT SERIES|SERIES LAUNCH):\s*/i, ''), 44);
 const dayNum = iso => Date.parse(iso + 'T12:00:00Z') / 864e5;
 const span = r => r.start && r.end ? dayNum(r.end) - dayNum(r.start) + 1 : 0;
-const rangeTxt = r => !r.start ? 'dates to come' : r.start === r.end ? dateTxt(r.start) : `${dateTxt(r.start)} to ${dateTxt(r.end)}`;
+const rangeTxt = r => !r.start ? 'dates to come' : (r.start === r.end ? dateTxt(r.start) : `${dateTxt(r.start)} to ${dateTxt(r.end)}`) + (r.est ? ' (est. dates)' : '');
+/* events with no dates on the board yet take the estimate in data/event_fit.csv (last year's dates moved to the same weekdays);
+   dates added on the board win */
+const withEstimates = (R, FIT) => { const est = new Map(FIT.filter(f => f.est_start).map(f => [String(f.item_id), f]));
+  return R.map(r => !r.start && est.has(String(r.item_id)) ? Object.assign({}, r, { start: est.get(String(r.item_id)).est_start, end: est.get(String(r.item_id)).est_end || est.get(String(r.item_id)).est_start, est: true }) : r); };
+
+/* the starter prompt behind "Build a pitch in Claude": the event, the roadmap around it, and each partner's record on ATM
+   from the tagged post data (posts, how many beat the channel median, the strongest post) */
+function pitchPrompt({ ev, F, partners, overlaps, fp }) {
+  const { posts, med } = TAGGED, x = p => med[p.ch] ? p.reach / med[p.ch] : null;
+  const rec = ({ p, n }) => {
+    const mine = posts.filter(q => (q.partners || []).includes(p) && q.reach != null);
+    if (!mine.length) return `- ${p}: ${n ? `${n} project${n === 1 ? '' : 's'} on the ATM Kitchen board, ` : ''}no tagged ATM posts yet.`;
+    const above = mine.filter(q => x(q) >= 1).length, best = mine.slice().sort((a, b) => (x(b) || 0) - (x(a) || 0))[0];
+    const who = [best.person, best.company].filter(Boolean).join(', ');
+    return `- ${p}: ${n ? `${n} project${n === 1 ? '' : 's'} on the ATM Kitchen board; ` : ''}${mine.length} ATM post${mine.length === 1 ? '' : 's'} since ${dateTxt(mine.reduce((m, q) => q.date < m ? q.date : m, '9999'))}, ${above} above ATM's median reach. Strongest: ${best.ch}, ${dateTxt(best.date)}${who ? `, ${who}` : ''}, ${fmt(best.reach)} ${best.ch === 'LinkedIn' ? 'impressions' : 'reach'} (${x(best).toFixed(1)} times the median): "${cut(best.title || best.text || '', 140)}"`;
+  };
+  const focus = fp && partners.some(q => q.p === fp) ? fp : '';
+  return `I'm on the ATM team. ATM is a B2B media publisher covering advertising, technology and media, with interview series, event coverage and client series on LinkedIn, Instagram, YouTube, atm.media and a newsletter. Help me build a pitch around an upcoming event${focus ? ` for ${focus}` : ''}.
+
+Event: ${shortName(ev.item)}, ${rangeTxt(ev)}${ev.est ? '. The dates are estimated from last year\'s; say so in anything written for the partner' : ''}.
+Idea from our roadmap: ${F.pitch || ev.goal || 'none written yet'}
+On ATM's roadmap at the same time: ${overlaps.length ? overlaps.map(w => `${shortName(w.item)} (${laneName(w.type)}, ${w.status}, ${rangeTxt(w)})`).join('; ') : 'nothing else'}.
+
+Partners it fits, with their record on ATM (from the ATM dashboard's post data, LinkedIn and Instagram):
+${(focus ? partners.filter(q => q.p === focus) : partners).map(rec).join('\n') || '- none listed yet'}
+
+${focus ? `Write for ${focus}` : 'First recommend which partner to lead with and why, then write for that partner'}: a one-paragraph pitch; three content ideas tied to the event and ATM's formats; the proof points to cite, using only the figures above; and a short email I could send. Ask me what you need to know about the partner relationship before you write the email. House rules: no em dashes; "ATM", never "ATM Media"; the partner's name first in any "X x ATM" pairing; DIRECTV in capitals; dentsu lowercase. Never include fees, prices or budgets.`;
+}
 
 function comingUp(R, FIT, BT, companies) {
   const host = $('pp-coming'); if (!host) return;
@@ -498,6 +528,7 @@ function comingUp(R, FIT, BT, companies) {
   const events = R.filter(r => r.type === 'Event');
   const work = R.filter(r => r.type !== 'Event' && r.type !== 'Process optimization' && r.start && span(r) <= ALWAYS_ON);
   const overlapsOf = ev => work.filter(w => w.start <= ev.end && w.end >= ev.start);
+  const PITCH = new Map();
 
   const draw = () => {
     const fp = $('pf-partner').value, fi = $('pf-industry').value;
@@ -512,20 +543,26 @@ function comingUp(R, FIT, BT, companies) {
       const rank = w => LANES.findIndex(l => l.type === w.type) * 10 + (w.status === 'Idea Bank' ? 5 : 0);
       const all = ov.filter(w => w.type !== 'Measurement').sort((a, b) => rank(a) - rank(b) || (a.start < b.start ? -1 : 1));
       const rest = all.slice(0, MAX_OV), more = all.length - rest.length;
+      const chip = w => `<span class="chip" title="${esc(laneName(w.type))}, ${esc(w.status)}, ${esc(rangeTxt(w))}"><i style="background:${laneOf(w.type).c}"></i>${esc(shortName(w.item))}${w.status === 'Idea Bank' ? ' (idea)' : ''}</span>`;
       const partners = F.partners.map(p => ({ p, n: projects.get(p) || 0 })).sort((a, b) => (b.p === fp) - (a.p === fp) || b.n - a.n);
       const pLine = partners.map(x => `${x.p}${x.n ? ` (${x.n} project${x.n === 1 ? '' : 's'})` : ''}`).join(', ');
-      const copy = `${shortName(ev.item)}, ${rangeTxt(ev)}. ${F.pitch || ''}${rest.length ? ` On ATM's roadmap at the same time: ${rest.map(w => shortName(w.item)).join('; ')}${more ? ` and ${more} more` : ''}.` : ''}${partners.length ? ` Partners it fits: ${pLine}.` : ''}`;
+      PITCH.set(String(ev.item_id), { ev, F, partners, overlaps: all, fp });
       return `<article class="card coming-card"><div class="coming-when">${esc(rangeTxt(ev))}</div><div>
         <h3>${esc(shortName(ev.item))}</h3>
         ${F.pitch ? `<p>${esc(F.pitch)}</p>` : ''}
-        ${rest.length ? `<p class="coming-ov"><b>Overlaps with</b> ${rest.map(w => `<span class="chip" title="${esc(w.type)}, ${esc(w.status)}, ${esc(rangeTxt(w))}"><i style="background:${(LANES.find(l => l.type === w.type) || {}).c || 'var(--muted)'}"></i>${esc(shortName(w.item))}${w.status === 'Idea Bank' ? ' (idea)' : ''}</span>`).join(' ')}${more ? ` <span class="dim">and ${more} more</span>` : ''}</p>` : '<p class="coming-ov dim">Nothing else on the roadmap runs that week.</p>'}
+        ${rest.length ? `<div class="coming-ov"><b>Overlaps with</b> ${rest.map(chip).join(' ')}${more ? `<span class="ov-rest" hidden> ${all.slice(MAX_OV).map(chip).join(' ')}</span> <button type="button" class="ov-more" aria-expanded="false">and ${more} more</button>` : ''}</div>` : '<p class="coming-ov dim">Nothing else on the roadmap runs that week.</p>'}
         ${partners.length ? `<p class="coming-ov"><b>Pitch to</b> ${partners.map(x => `<span class="chip${x.p === fp ? ' on' : ''}">${esc(x.p)}${x.n ? ` · ${x.n}` : ''}</span>`).join(' ')}</p>` : ''}
         ${tests.length ? `<p class="coming-warn">Read with care: ${tests.map(w => esc(shortName(w.item))).join(' and ')} run${tests.length === 1 ? 's' : ''} through this event, so its result may reflect the event.</p>` : ''}
-        <button type="button" class="copy-btn" data-copy="${esc(copy)}">Copy pitch</button></div></article>`;
+        <button type="button" class="copy-btn pitch-btn" data-item="${esc(String(ev.item_id))}">Build a pitch in Claude</button><p class="pitch-note sub" hidden></p></div></article>`;
     });
     host.innerHTML = (cards.length ? cards.join('') : `<p class="dim">No events in the next 90 days${scope ? ` fit ${esc(scope)}` : ''}.</p>`)
-      + (later.length ? `<p class="sub coming-later"><b>Later${scope ? ` for ${esc(scope)}` : ''}:</b> ${later.sort((a, b) => (a.start || '9999') < (b.start || '9999') ? -1 : 1).map(e => `${esc(shortName(e.item))} (${esc(e.start ? dateTxt(e.start) : 'dates to come')}${e.status === 'Idea Bank' ? ', idea' : ''})`).join(', ')}.</p>` : '');
-    host.querySelectorAll('.copy-btn').forEach(b => b.onclick = () => navigator.clipboard?.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy pitch', 1500); }));
+      + (later.length ? `<p class="sub coming-later"><b>Later${scope ? ` for ${esc(scope)}` : ''}:</b> ${later.sort((a, b) => (a.start || '9999') < (b.start || '9999') ? -1 : 1).map(e => `${esc(shortName(e.item))} (${esc(e.start ? dateTxt(e.start) + (e.est ? ', est.' : '') : 'dates to come')}${e.status === 'Idea Bank' ? ', idea' : ''})`).join(', ')}.</p>` : '');
+    host.querySelectorAll('.ov-more').forEach(b => b.onclick = () => { const r = b.previousElementSibling, open = r.hidden; r.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'show fewer' : `and ${r.querySelectorAll('.chip').length} more`; });
+    host.querySelectorAll('.pitch-btn').forEach(b => b.onclick = () => {
+      const url = 'https://claude.ai/new?q=' + encodeURIComponent(pitchPrompt(PITCH.get(b.dataset.item)));
+      const w = window.open(url, '_blank', 'noopener'), note = b.nextElementSibling; note.hidden = false;
+      note.innerHTML = w ? 'Opened a new Claude chat with the event, the roadmap around it and each partner\'s record on ATM. Pick the partner there and refine.' : `Your browser blocked the new tab. <a href="${url}" target="_blank" rel="noopener">Open the pitch in Claude</a>.`;
+    });
   };
   ['pf-partner', 'pf-industry'].forEach(id => $(id).addEventListener('change', draw));
   $('pf-clear').addEventListener('click', draw);
@@ -571,20 +608,26 @@ function roadmapMap(R, host, legend, today, nMonths, W) {
   const items = R.filter(r => r.start && r.type !== 'Process optimization' && span(r) <= ALWAYS_ON && dayNum(r.end) >= d0 && dayNum(r.start) < d1)
     .sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : LANES.findIndex(l => l.type === a.type) - LANES.findIndex(l => l.type === b.type));
   const months = Array.from({ length: nMonths }, (_, i) => { const d = new Date(m0 + 'T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + i); return d.toISOString().slice(0, 10); });
-  const RH = 19, TOP = 48, rows = [], placed = [];
-  for (const r of items) {
-    const L = laneOf(r.type), pt = span(r) <= 5, xs = pt ? X(r.start) - 6 : X(r.start), xe = pt ? xs + 12 : Math.max(X(r.end), xs + 6);
-    const name = cut(shortName(r.item), 34) + (r.status === 'Idea Bank' ? ' (idea)' : ''), tw = name.length * 6.1;
-    const inside = xe - xs > tw + 14, left = !inside && xe + 6 + tw > W - 8;
-    const lx = inside ? xs + 7 : left ? xs - 6 : xe + 6, from = left ? xs - 6 - tw - 8 : xs, to = inside || left ? xe + 4 : xe + 6 + tw + 10;
-    let k = rows.findIndex(e => e <= from); if (k < 0) { k = rows.length; rows.push(0); } rows[k] = to;
-    placed.push({ r, L, xs, xe, lx, left, name, k, pt });
-  }
-  const H = TOP + rows.length * RH + 10;
+  const RH = 19, TOP = 48, placed = [];
+  // events first, in rows of their own at the top; everything else packs below them
+  const pack = (list, base) => { const rows = [];
+    for (const r of list) {
+      const L = laneOf(r.type), pt = span(r) <= 5, xs = pt ? X(r.start) - 6 : X(r.start), xe = pt ? xs + 12 : Math.max(X(r.end), xs + 6);
+      const name = cut(shortName(r.item), 34) + (r.status === 'Idea Bank' ? ' (idea)' : '') + (r.est ? ' (est.)' : ''), tw = name.length * 6.1;
+      const inside = xe - xs > tw + 14, left = !inside && xe + 6 + tw > W - 8;
+      const lx = inside ? xs + 7 : left ? xs - 6 : xe + 6, from = left ? xs - 6 - tw - 8 : xs, to = inside || left ? xe + 4 : xe + 6 + tw + 10;
+      let k = rows.findIndex(e => e <= from); if (k < 0) { k = rows.length; rows.push(0); } rows[k] = to;
+      placed.push({ r, L, xs, xe, lx, left, name, k: base + k, pt });
+    }
+    return rows.length; };
+  const nEv = pack(items.filter(r => r.type === 'Event'), 0), SEP = nEv ? 8 : 0;
+  const nAll = nEv + pack(items.filter(r => r.type !== 'Event'), nEv);
+  const rows = { length: nAll };
+  const H = TOP + rows.length * RH + SEP + 10;
   let body = '';
   for (const p of placed) {
-    const cy = TOP + p.k * RH + 10, idea = p.r.status === 'Idea Bank';
-    body += `<g><title>${esc(p.r.item)}: ${esc(laneName(p.r.type))}, ${esc(p.r.status)}, ${esc(rangeTxt(p.r))}</title>${p.pt ? `<path d="M${(p.xs + 6).toFixed(1)} ${cy - 7}l7 7l-7 7l-7 -7z" style="fill:${p.L.c};stroke:${p.L.c}" class="rm-bar pt${idea ? ' idea' : ''}"/>` : `<rect x="${p.xs.toFixed(1)}" y="${cy - 7}" width="${(p.xe - p.xs).toFixed(1)}" height="14" rx="7" style="fill:${p.L.c};stroke:${p.L.c}" class="rm-bar${idea ? ' idea' : ''}"/>`}<text x="${p.lx.toFixed(1)}" y="${cy + 4}" class="rm-name"${p.left ? ' text-anchor="end"' : ''}>${esc(p.name)}</text></g>`;
+    const cy = TOP + p.k * RH + (p.k >= nEv ? SEP : 0) + 10, idea = p.r.status === 'Idea Bank';
+    body += `<g><title>${esc(p.r.item)}: ${esc(laneName(p.r.type))}, ${esc(p.r.status)}, ${esc(rangeTxt(p.r))}</title>${p.pt ? `<path d="M${(p.xs + 6).toFixed(1)} ${cy - 7}l7 7l-7 7l-7 -7z" style="fill:${p.L.c};stroke:${p.L.c}" class="rm-bar pt${idea ? ' idea' : ''}${p.r.est ? ' est' : ''}"/>` : `<rect x="${p.xs.toFixed(1)}" y="${cy - 7}" width="${(p.xe - p.xs).toFixed(1)}" height="14" rx="7" style="fill:${p.L.c};stroke:${p.L.c}" class="rm-bar${idea ? ' idea' : ''}"/>`}<text x="${p.lx.toFixed(1)}" y="${cy + 4}" class="rm-name"${p.left ? ' text-anchor="end"' : ''}>${esc(p.name)}</text></g>`;
   }
   // event weeks: shaded by how many other types run alongside the event that week
   let strip = '';
@@ -596,11 +639,12 @@ function roadmapMap(R, host, legend, today, nMonths, W) {
   }
   const axis = months.map((m, i) => `<line x1="${X(m).toFixed(1)}" x2="${X(m).toFixed(1)}" y1="2" y2="${H - 6}" class="rm-grid"/><text x="${(X(m) + 5).toFixed(1)}" y="18" class="rm-month">${MONTHS[Number(m.slice(5, 7)) - 1]}${i === 0 || m.slice(5, 7) === '01' ? ` ${m.slice(0, 4)}` : ''}</text>`).join('');
   const nowX = X(today).toFixed(1);
+  if (nEv && nAll > nEv) body = `<line x1="8" x2="${W - 8}" y1="${TOP + nEv * RH + SEP / 2 + 1}" y2="${TOP + nEv * RH + SEP / 2 + 1}" class="rm-sep"/>` + body;
   host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ATM Optimization Roadmap for the next ${nMonths} months, all types on one timeline">${axis}${strip}${body}<line x1="${nowX}" x2="${nowX}" y1="26" y2="${H - 6}" class="rm-now"/></svg>`;
   $('rm-title').textContent = `On the roadmap, ${MONTHS[Number(m0.slice(5, 7)) - 1]} ${m0.slice(0, 4)} to ${months.at(-1) ? MONTHS[Number(months.at(-1).slice(5, 7)) - 1] + ' ' + months.at(-1).slice(0, 4) : ''}`;
   const count = t => items.filter(r => r.type === t).length;
   legend.innerHTML = LANES.filter(l => count(l.type)).map(l => `<span style="color:${l.c}"><i style="background:color-mix(in srgb, ${l.c} 25%, transparent)"></i><span style="color:var(--ink2)">${esc(laneName(l.type))} <b>${count(l.type)}</b></span></span>`).join('')
-    + `<span><i class="dash" style="color:var(--ink2)"></i>Idea Bank</span><span><i class="dia" style="background:var(--ink2);border:0"></i>Five days or less</span><span><i class="hot"></i>Event week (darker: more types that week)</span><span><i class="now"></i>Today</span>`;
+    + `<span><i class="dash" style="color:var(--ink2)"></i>Idea Bank</span><span><i class="dia" style="background:var(--ink2);border:0"></i>Five days or less</span><span>Events sit in the top rows; (est.) marks dates estimated from last year</span><span><i class="hot"></i>Event week (darker: more types that week)</span><span><i class="now"></i>Today</span>`;
 }
 
 Promise.all([window.ATMDailyReady, window.ATMScoreReady]).then(async ([S]) => {
@@ -614,8 +658,9 @@ Promise.all([window.ATMDailyReady, window.ATMScoreReady]).then(async ([S]) => {
   try { subjectTests(ST); } catch (e) { console.error('subject tests', e); }
   try { repostRuns(RR); } catch (e) { console.error('repost runs', e); }
   try { proof(S, companies, syn, senior, func, execs, BT, SJ); } catch (e) { console.error('proof briefing', e); }
-  try { comingUp(RM, EF, BT, companies); } catch (e) { console.error('coming up', e); }
-  try { roadmapTab(RM); } catch (e) { console.error('roadmap tab', e); }
+  const RME = withEstimates(RM, EF);
+  try { comingUp(RME, EF, BT, companies); } catch (e) { console.error('coming up', e); }
+  try { roadmapTab(RME); } catch (e) { console.error('roadmap tab', e); }
   document.documentElement.dataset.briefReady = '1';
 });
 })();

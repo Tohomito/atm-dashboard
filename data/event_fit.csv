@@ -1,18 +1,18 @@
-item_id,event,partners,pitch
-13429860670,CES 2027,Yahoo;Magnite;Index Exchange;Best Buy Ads;Amazon;Experian,"Record predictions on the CES floor and run them through The M Oracle in February."
-13854245762,IAB Annual Leadership Meeting 2027,Magnite;Index Exchange;Yahoo;The Trade Desk;PubMatic;OpenX;Integral Ad Science;ANA;4A's,"Ad tech leaders on the year ahead, feeding the Predictions campaign."
-13854244303,Super Bowl LXI,Disney;NFL;PepsiCo;Instacart,"ESPN, ABC and Disney+ carry the game: pitch Disney, and the brands with spots, around the Super Bowl vote."
-13854267135,Oscars 2027,Disney;IMAX;Paramount;NBCUniversal,"ABC carries the show: entertainment marketing the night before SXSW opens."
-13810488530,SXSW,Spotify;iHeartMedia;Axios;Publicis;Stagwell,"Brand and culture interviews that feed the Bosses or Brands bracket."
-13854257447,IAB NewFronts 2027,Yahoo;Roku;Amazon;Spotify;iHeartMedia;Axios;BDG;Vox Media;Disney,"Digital and streaming pitches, two months earlier than in past years."
-13854253695,POSSIBLE 2027,PepsiCo;Mattel;WPP;Publicis;Magnite;Yahoo,"Brands, agencies and ad tech in one place: record nominees for the Top 25 Executives."
-13745505113,Upfronts 2027,NBCUniversal;Disney;Versant;FOX;Paramount;TelevisaUnivision;DIRECTV;Amazon;Yahoo,"The heaviest stretch for media partners: sell one guest across Upfronts and Cannes."
-13854278741,Tribeca Festival 2027,WPP;Publicis;IMAX;Disney,"Branded film and storytelling; a repeat of the 2026 Tribeca X coverage."
-13745521310,Cannes Lions 2027,WPP;Publicis;dentsu;Omnicom;Stagwell;Magnite;Yahoo;Spotify,"Agency and ad tech leaders in one week; announce the Top 25 Executives here."
-13854264852,FIFA Women's World Cup 2027,WNBA;PUMA;Fanatics;Front Office Sports;TelevisaUnivision,"Women's sports marketing while Netflix streams every match in the US."
-13854232940,IAB CreatorFronts 2027,Spotify;iHeartMedia;Upworthy;Smart Girl Dumb Questions;WPP;Publicis,"Creator economy for buyers: the start of the fall creator push."
-13854266888,Brandweek 2027 (Dallas),ADWEEK;PepsiCo;Mattel;Marriott;SharkNinja,"Brand CMOs; ADWEEK is a partner."
-13854257718,Advertising Week New York 2027,WPP;Publicis;dentsu;Disney;NBCUniversal;Magnite;Yahoo,"The biggest single gathering of the client base."
-13854219772,TwitchCon San Diego 2027,Amazon;Unity;Spotify;Mattel;PepsiCo,"An Amazon pitch: Amazon owns Twitch. Pair it with CreatorFronts as one creator story."
-13854245967,ANA Masters of Marketing 2027,ANA;PepsiCo;Mattel;Marriott;Clorox;WPP;Publicis,"Brand CMOs and agencies; ANA is a partner."
-13854264940,VidCon x LIONS Creators 2027 (Nashville),Spotify;Upworthy;Smart Girl Dumb Questions;Amazon,"A second fall creator stop, run by the Cannes Lions owner."
+item_id,event,partners,pitch,est_start,est_end
+13429860670,CES 2027,Yahoo;Magnite;Index Exchange;Best Buy Ads;Amazon;Experian,Record predictions on the CES floor and run them through The M Oracle in February.,,
+13854245762,IAB Annual Leadership Meeting 2027,Magnite;Index Exchange;Yahoo;The Trade Desk;PubMatic;OpenX;Integral Ad Science;ANA;4A's,"Ad tech leaders on the year ahead, feeding the Predictions campaign.",,
+13854244303,Super Bowl LXI,Disney;NFL;PepsiCo;Instacart,"ESPN, ABC and Disney+ carry the game: pitch Disney, and the brands with spots, around the Super Bowl vote.",,
+13854267135,Oscars 2027,Disney;IMAX;Paramount;NBCUniversal,ABC carries the show: entertainment marketing the night before SXSW opens.,,
+13810488530,SXSW,Spotify;iHeartMedia;Axios;Publicis;Stagwell,Brand and culture interviews that feed the Bosses or Brands bracket.,,
+13854257447,IAB NewFronts 2027,Yahoo;Roku;Amazon;Spotify;iHeartMedia;Axios;BDG;Vox Media;Disney,"Digital and streaming pitches, two months earlier than in past years.",,
+13854253695,POSSIBLE 2027,PepsiCo;Mattel;WPP;Publicis;Magnite;Yahoo,"Brands, agencies and ad tech in one place: record nominees for the Top 25 Executives.",,
+13745505113,Upfronts 2027,NBCUniversal;Disney;Versant;FOX;Paramount;TelevisaUnivision;DIRECTV;Amazon;Yahoo,The heaviest stretch for media partners: sell one guest across Upfronts and Cannes.,,
+13854278741,Tribeca Festival 2027,WPP;Publicis;IMAX;Disney,Branded film and storytelling; a repeat of the 2026 Tribeca X coverage.,,
+13745521310,Cannes Lions 2027,WPP;Publicis;dentsu;Omnicom;Stagwell;Magnite;Yahoo;Spotify,Agency and ad tech leaders in one week; announce the Top 25 Executives here.,,
+13854264852,FIFA Women's World Cup 2027,WNBA;PUMA;Fanatics;Front Office Sports;TelevisaUnivision,Women's sports marketing while Netflix streams every match in the US.,,
+13854232940,IAB CreatorFronts 2027,Spotify;iHeartMedia;Upworthy;Smart Girl Dumb Questions;WPP;Publicis,Creator economy for buyers: the start of the fall creator push.,,
+13854266888,Brandweek 2027 (Dallas),ADWEEK;PepsiCo;Mattel;Marriott;SharkNinja,Brand CMOs; ADWEEK is a partner.,2027-09-14,2027-09-16
+13854257718,Advertising Week New York 2027,WPP;Publicis;dentsu;Disney;NBCUniversal;Magnite;Yahoo,The biggest single gathering of the client base.,2027-10-04,2027-10-07
+13854219772,TwitchCon San Diego 2027,Amazon;Unity;Spotify;Mattel;PepsiCo,An Amazon pitch: Amazon owns Twitch. Pair it with CreatorFronts as one creator story.,2027-11-12,2027-11-14
+13854245967,ANA Masters of Marketing 2027,ANA;PepsiCo;Mattel;Marriott;Clorox;WPP;Publicis,Brand CMOs and agencies; ANA is a partner.,,
+13854264940,VidCon x LIONS Creators 2027 (Nashville),Spotify;Upworthy;Smart Girl Dumb Questions;Amazon,"A second fall creator stop, run by the Cannes Lions owner.",,
