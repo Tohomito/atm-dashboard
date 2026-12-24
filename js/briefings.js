@@ -608,7 +608,7 @@ function roadmapMap(R, host, legend, today, nMonths, W) {
   const items = R.filter(r => r.start && r.type !== 'Process optimization' && span(r) <= ALWAYS_ON && dayNum(r.end) >= d0 && dayNum(r.start) < d1)
     .sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : LANES.findIndex(l => l.type === a.type) - LANES.findIndex(l => l.type === b.type));
   const months = Array.from({ length: nMonths }, (_, i) => { const d = new Date(m0 + 'T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + i); return d.toISOString().slice(0, 10); });
-  const RH = 19, TOP = 48, placed = [];
+  const RH = 19, TOP = 32, placed = [];
   // events first, in rows of their own at the top; everything else packs below them
   const pack = (list, base) => { const rows = [];
     for (const r of list) {
@@ -629,22 +629,14 @@ function roadmapMap(R, host, legend, today, nMonths, W) {
     const cy = TOP + p.k * RH + (p.k >= nEv ? SEP : 0) + 10, idea = p.r.status === 'Idea Bank';
     body += `<g><title>${esc(p.r.item)}: ${esc(laneName(p.r.type))}, ${esc(p.r.status)}, ${esc(rangeTxt(p.r))}</title>${p.pt ? `<path d="M${(p.xs + 6).toFixed(1)} ${cy - 7}l7 7l-7 7l-7 -7z" style="fill:${p.L.c};stroke:${p.L.c}" class="rm-bar pt${idea ? ' idea' : ''}${p.r.est ? ' est' : ''}"/>` : `<rect x="${p.xs.toFixed(1)}" y="${cy - 7}" width="${(p.xe - p.xs).toFixed(1)}" height="14" rx="7" style="fill:${p.L.c};stroke:${p.L.c}" class="rm-bar${idea ? ' idea' : ''}"/>`}<text x="${p.lx.toFixed(1)}" y="${cy + 4}" class="rm-name"${p.left ? ' text-anchor="end"' : ''}>${esc(p.name)}</text></g>`;
   }
-  // event weeks: shaded by how many other types run alongside the event that week
-  let strip = '';
-  for (let a = d0; a < d1; a += 7) {
-    const b = a + 6, on = items.filter(r => dayNum(r.start) <= b && dayNum(r.end) >= a), ev = on.filter(r => r.type === 'Event'); if (!ev.length) continue;
-    const types = new Set(on.filter(r => r.type !== 'Event').map(r => r.type)).size, wk = new Date(a * 864e5).toISOString().slice(0, 10);
-    const x = X(wk), x2 = X(new Date((Math.min(a + 7, d1)) * 864e5).toISOString().slice(0, 10));
-    strip += `<rect x="${x.toFixed(1)}" y="30" width="${Math.max(2, x2 - x - 1).toFixed(1)}" height="8" class="rm-hot h${Math.max(1, Math.min(types, 4))}"><title>Week of ${dateTxt(wk)}: ${ev.map(r => esc(shortName(r.item))).join(', ')}, alongside ${types} other type${types === 1 ? '' : 's'}</title></rect>`;
-  }
   const axis = months.map((m, i) => `<line x1="${X(m).toFixed(1)}" x2="${X(m).toFixed(1)}" y1="2" y2="${H - 6}" class="rm-grid"/><text x="${(X(m) + 5).toFixed(1)}" y="18" class="rm-month">${MONTHS[Number(m.slice(5, 7)) - 1]}${i === 0 || m.slice(5, 7) === '01' ? ` ${m.slice(0, 4)}` : ''}</text>`).join('');
   const nowX = X(today).toFixed(1);
   if (nEv && nAll > nEv) body = `<line x1="8" x2="${W - 8}" y1="${TOP + nEv * RH + SEP / 2 + 1}" y2="${TOP + nEv * RH + SEP / 2 + 1}" class="rm-sep"/>` + body;
-  host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ATM Optimization Roadmap for the next ${nMonths} months, all types on one timeline">${axis}${strip}${body}<line x1="${nowX}" x2="${nowX}" y1="26" y2="${H - 6}" class="rm-now"/></svg>`;
+  host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ATM Optimization Roadmap for the next ${nMonths} months, all types on one timeline">${axis}${body}<line x1="${nowX}" x2="${nowX}" y1="24" y2="${H - 6}" class="rm-now"/></svg>`;
   $('rm-title').textContent = `On the roadmap, ${MONTHS[Number(m0.slice(5, 7)) - 1]} ${m0.slice(0, 4)} to ${months.at(-1) ? MONTHS[Number(months.at(-1).slice(5, 7)) - 1] + ' ' + months.at(-1).slice(0, 4) : ''}`;
   const count = t => items.filter(r => r.type === t).length;
-  legend.innerHTML = LANES.filter(l => count(l.type)).map(l => `<span style="color:${l.c}"><i style="background:color-mix(in srgb, ${l.c} 25%, transparent)"></i><span style="color:var(--ink2)">${esc(laneName(l.type))} <b>${count(l.type)}</b></span></span>`).join('')
-    + `<span><i class="dash" style="color:var(--ink2)"></i>Idea Bank</span><span><i class="dia" style="background:var(--ink2);border:0"></i>Five days or less</span><span>Events sit in the top rows; (est.) marks dates estimated from last year</span><span><i class="hot"></i>Event week (darker: more types that week)</span><span><i class="now"></i>Today</span>`;
+  legend.innerHTML = LANES.filter(l => count(l.type)).map(l => `<span style="color:${l.c}"><i style="background:color-mix(in srgb, ${l.c} 25%, transparent)"></i><span style="color:var(--ink2)">${esc(laneName(l.type))}</span></span>`).join('')
+    + `<span><i class="dash" style="color:var(--ink2)"></i>Idea Bank</span><span><i class="dia" style="background:var(--ink2);border:0"></i>Five days or less</span><span>Events sit in the top rows; (est.) marks dates estimated from last year</span><span><i class="now"></i>Today</span>`;
 }
 
 Promise.all([window.ATMDailyReady, window.ATMScoreReady]).then(async ([S]) => {
