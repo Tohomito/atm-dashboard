@@ -57,3 +57,15 @@ date,source,campaign,content,landing_page,sessions,avg_secs,datacenter_share
 2026-12-18,listmonk,moment_maker,AAFHOF27,/episodes/announcing-the-aaf-hall-of-fame-2027,103,0.3,0.91
 2026-12-18,listmonk,moment_maker,MarikaAnthony,/episodes/beyond-the-stage,109,0.2,0.9
 2026-12-18,listmonk,moment_maker,JoeMarchese,/episodes/why-you-should-invest-in-humans-attention,110,0.3,0.91
+2026-12-21,listmonk,moments_that_matter,NBCU100,/episodes/100-years-of-nbcu,111,0.6,0.95
+2026-12-21,listmonk,moment_maker,AAFHOF27,/episodes/announcing-the-aaf-hall-of-fame-2027,109,0.1,0.97
+2026-12-21,listmonk,moment_maker,MarikaAnthony,/episodes/beyond-the-stage,108,0.1,0.97
+2026-12-21,listmonk,moment_maker,JoeMarchese,/episodes/why-you-should-invest-in-humans-attention,109,0.1,0.97
+2026-12-22,listmonk,moments_that_matter,NBCU100,/episodes/100-years-of-nbcu,69,0.0,0.99
+2026-12-22,listmonk,moment_maker,AAFHOF27,/episodes/announcing-the-aaf-hall-of-fame-2027,69,0.0,0.99
+2026-12-22,listmonk,moment_maker,MarikaAnthony,/episodes/beyond-the-stage,66,0.0,0.98
+2026-12-22,listmonk,moment_maker,JoeMarchese,/episodes/why-you-should-invest-in-humans-attention,69,0.0,0.99
+2026-12-23,listmonk,moments_that_matter,NBCU100,/episodes/100-years-of-nbcu,47,0.8,0.96
+2026-12-23,listmonk,moment_maker,AAFHOF27,/episodes/announcing-the-aaf-hall-of-fame-2027,46,0.3,1.0
+2026-12-23,listmonk,moment_maker,MarikaAnthony,/episodes/beyond-the-stage,47,0.2,0.98
+2026-12-23,listmonk,moment_maker,JoeMarchese,/episodes/why-you-should-invest-in-humans-attention,46,0.2,0.98

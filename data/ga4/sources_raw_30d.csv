@@ -1,42 +1,43 @@
 source_medium,new_vs_returning,sessions,users
-listmonk / owned_audience,new,5876,5817
-(direct) / (none),new,2543,2551
-beehiiv / owned_audience,new,865,870
-listmonk / newsletter,new,260,260
-linkedin / organic_social,new,231,231
-atm-media.beehiiv.com / newsletter,new,216,216
-google / organic,new,133,133
-google / organic,returning,74,43
-linkedin / organic_social,returning,70,45
-(direct) / (none),returning,61,22
-meta / organic_social,new,57,57
-beehiiv / owned_audience,returning,55,31
-ig / social,new,52,52
-linkedin / partner_social,returning,42,13
-meta / organic_social,returning,37,5
-linkedin / organic_social,(not set),30,19
-(direct) / (none),(not set),28,10
+(direct) / (none),new,2990,2965
+listmonk / owned_audience,new,2050,2044
+beehiiv / owned_audience,new,951,957
+atm-media.beehiiv.com / newsletter,new,288,289
+linkedin / organic_social,new,180,180
+google / organic,new,124,124
+google / organic,returning,68,37
+linkedin / organic_social,returning,60,41
+(direct) / (none),returning,57,20
+beehiiv / owned_audience,returning,57,32
+meta / organic_social,new,56,56
+ig / social,new,53,53
+linkedin / partner_social,returning,36,10
+meta / organic_social,returning,31,4
+linkedin / organic_social,(not set),30,21
+(direct) / (none),(not set),27,8
 bing / organic,new,24,24
-linkedin / partner_social,new,24,24
+beehiiv / owned_audience,(not set),21,9
 linkedin.com / referral,new,21,21
-beehiiv / owned_audience,(not set),19,9
-google / organic,(not set),14,10
-meta / organic_social,(not set),14,3
+linkedin / partner_social,new,20,20
+listmonk / newsletter,new,18,18
+google / organic,(not set),17,12
+atm-media.beehiiv.com / referral,new,16,16
 m.facebook.com / referral,new,11,11
 meta / organic,new,11,11
-chatgpt.com / ai-assistant,new,10,10
+meta / organic_social,(not set),11,3
 atm-media.beehiiv.com / newsletter,returning,8,6
+chatgpt.com / ai-assistant,new,8,8
+linkedin.com / referral,returning,8,7
+youtube / paid_media,new,8,8
 bing / organic,returning,7,2
-linkedin.com / referral,returning,7,6
-atm-media.beehiiv.com / referral,new,6,6
 mail.google.com / referral,new,6,6
-teams.public.onecdn.static.microsoft / referral,(not set),6,3
 t.co / referral,new,5,5
+teams.public.onecdn.static.microsoft / referral,(not set),5,2
+(not set),returning,4,4
 bing / organic,(not set),4,3
-ig / social,returning,4,4
-linkedin / partner_social,(not set),4,4
-(not set),returning,3,3
 chatgpt.com / ai-assistant,returning,3,3
+ig / social,returning,3,3
 l.instagram.com / referral,new,3,3
+linkedin / partner_social,(not set),3,3
 lnkd.in / referral,new,3,3
 outlook.cloud.microsoft / referral,new,3,3
