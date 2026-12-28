@@ -1,52 +1,52 @@
 {
  "s-li": {
-  "section_headline": "Where November sits in the year",
+  "section_headline": "Where December sits in the year",
   "card_subtitle_as_published": "Organic only. Sponsored impressions (Nov 2025–Jun 2026) left out.",
-  "commentary_as_published": "November closed 17.7% above October on fewer posts (49 against 65), so reach per post rose. AAF Hall of Achievement inductee cuts drew a median 1,843 impressions; Moment Awards winner and honoree posts a median 446. July remains the biggest month.",
-  "data_vintage": "Dec 1 2026 full-month pull (Nov 1-30 window)",
-  "source_platform_and_window": "Oct and Nov: LinkedIn Pages via Supermetrics (105562357, organic), pulled Dec 1 2026, full months; October re-read on Dec 1 (58,160, against 58,394 on Nov 2). Earlier months: LinkedIn page admin analytics (organic)."
+  "commentary_as_published": "December to date (Dec 1–27) has 40,676 impressions, 36.7% below the same days of November, on 41 posts against 50; the median post drew 417 impressions against 954. Stephen Kennedy's two Marco's Pizza posts drew 7,315 between them, almost a quarter of December's per-post total.",
+  "data_vintage": "Dec 28 2026 report (Dec 1-27 window)",
+  "source_platform_and_window": "Dec: LinkedIn Pages via Supermetrics (105562357, organic), pulled Dec 28 2026, Dec 1–27. Oct and Nov: full months pulled Dec 1. Earlier months: LinkedIn page admin analytics (organic)."
  },
  "s-ig": {
-  "section_headline": "Where November sits in the year",
-  "commentary_as_published": "November closed 11.6% above October. The 14 of 48 posts with an accepted collaborator drew a median 1,742 views, against 399 for the 34 without. The two Moment Awards photo carousels led the month with no collaborator.",
-  "data_vintage": "Dec 1 2026 full-month pull (Nov 1-30 window)",
-  "source_platform_and_window": "Oct and Nov: Instagram Insights via Supermetrics (IGI 17841471383675991), account views, pulled Dec 1 2026, full months; collaborator status read on each post's page Dec 1. Earlier months: Instagram's own reports."
+  "section_headline": "Where December sits in the year",
+  "commentary_as_published": "December is pending: the Instagram connection in Supermetrics expired after Dec 20. The daily pull's 28 days to Dec 20 show 70,931 views (+5.5% on the 28 days to Nov 20) and 48,135 reach (+47.6%). Jessica Padula's Trend Watch reel led with 3,450 views.",
+  "data_vintage": "Supermetrics daily pull of Dec 21 (28 days to Dec 20)",
+  "source_platform_and_window": "Oct and Nov: Instagram Insights via Supermetrics (IGI 17841471383675991), account views, full months pulled Dec 1. December: not pulled; connection expired. 28-day figures from data/sm/ig_28d.csv (daily pull of Dec 21)."
  },
  "s-yt": {
-  "section_headline": "Where November sits in the year",
-  "commentary_as_published": "All organic since September. November had 3,131 views, 17.9% below October (3,812). The Shorts feed brought 33% of views, up from 23% in October.",
-  "data_vintage": "Dec 3 2026 full-month pull (Nov 1-30 window)",
-  "source_platform_and_window": "Oct and Nov: YouTube via Supermetrics (YT2), full months, re-pulled Dec 3 2026 (October 3,812; November 3,131). Earlier months: YouTube Studio reports."
+  "section_headline": "Where December sits in the year",
+  "commentary_as_published": "All organic since September. December to Dec 25 has 2,506 views, 8.6% below Nov 1–25 (2,741). The Shorts feed brought 43% of December's views and YouTube search 42%.",
+  "data_vintage": "Dec 28 2026 report (Dec 1-25 window)",
+  "source_platform_and_window": "Dec: YouTube via Supermetrics (YT2 ChannelTotals and TrafficSources), pulled Dec 28 2026; YouTube had reported to Dec 25. Oct and Nov: full months re-pulled Dec 3. Earlier months: YouTube Studio reports."
  },
  "s-ga": {
-  "section_headline": "Where November sits in the year",
+  "section_headline": "Where December sits in the year",
   "card_title": "atm.media sessions per month (GA4)",
   "card_subtitle_as_published": "Sessions, leaving out email visits that look automated (from September).",
-  "commentary_as_published": "Sessions fell 46.5% from October (6,920 against 12,939) once Awards voting ended on Oct 30. The 5,780 November email visits that look automated are left out: mail security scanners opening every link as each listmonk send arrived, about a second each, mostly from cloud data-center towns. 4,330 of them landed on one Culture Hive Media Group episode page on Nov 25 to 27, probably Culture Hive distributing the episode. Episode page views rose 17.0% to 3,945 (9,145 with the flagged visits).",
-  "data_vintage": "Dec 1 2026 full-month pull (Nov 1-30 window); re-read Dec 4 2026 with automated email visits left out",
-  "source_platform_and_window": "Sep, Oct and Nov: GA4 489265998 via Supermetrics (America/New_York), re-pulled Dec 4 2026, full months, less the email visits data/ga4/email_flags.csv flags as automated (194 in September, 202 in October, 5,780 in November). GA4 revised November's raw sessions from 12,719 (Dec 1) to 12,700 (Dec 4). Earlier months: GA4 native reports, not checked for automated visits."
+  "commentary_as_published": "December to date has 5,245 sessions once 2,016 email visits that look automated are left out (7,261 raw, 42.6% below Nov 1–27). A further 2,418 direct visits landed on /collections and /contact, averaging under 2 seconds and coming mostly from cloud data-center towns (Ashburn 1,476), in bursts on send days; they look automated too but are not yet flagged by the rule, so they are still in the 5,245.",
+  "data_vintage": "Dec 28 2026 report (Dec 1-27 window)",
+  "source_platform_and_window": "Sep to Dec: GA4 489265998 via Supermetrics (America/New_York), less the email visits data/ga4/email_flags.csv flags as automated (2,016 in Dec 1–27). Dec pulled Dec 28 2026. Earlier months: GA4 native reports."
  },
  "s-nl": {
-  "section_headline": "Where November sits in the year",
+  "section_headline": "Where December sits in the year",
   "card_subtitle_as_published": "beehiiv active subscribers at month end.",
-  "commentary_as_published": "The step-ups are imports: 9,243 of November's 9,246 adds came on five import days. Four sends in November against ten in October; verified clicks rose to 534 from 489, and the rate per delivered email to 0.76% from 0.53%. Open rate 33.7%, against 35.3%.",
-  "data_vintage": "Dec 1 2026 full-month pull (Nov 1-30 window)",
-  "source_platform_and_window": "beehiiv subscriber history, subscriber growth and post stats, pulled Dec 1 2026, full months (the Nov 30 count is beehiiv's entry dated Dec 1)"
+  "commentary_as_published": "25,148 active subscribers on Dec 27, up 29.2% on Nov 27. 3,594 of December's 3,646 adds came in one import on Dec 18. Four sends drew 548 verified clicks, 0.62% of delivered emails against 0.77% for Nov 1–27. The open rate fell from 39.0% on Dec 4 to 24.2% on Dec 23, the first send to reach the imported addresses.",
+  "data_vintage": "Dec 28 2026 report (Dec 1-27 window)",
+  "source_platform_and_window": "beehiiv subscriber history, subscriber growth and post stats, pulled Dec 28 2026 (the Dec 27 count is beehiiv's entry dated Dec 28)"
  },
  "s-syn": {
-  "section_headline": "Reposts with the reposter's own words lifted November engagement by a third",
-  "card_title": "November: organic vs syndicated engagement, the six posts with the most syndicated engagement",
+  "section_headline": "Reposts with the reposter's own words lifted early-December engagement by 16%, down from 35% in November",
+  "card_title": "December (posts Dec 1–14): organic vs syndicated engagement, the four posts with syndicated engagement",
   "card_subtitle_as_published": "Reactions + comments + reposts. Organic is on ATM's post; syndicated is on reposts that carried the reposter's own words.",
-  "commentary_as_published": "Reposts with the reposter's own words added 789 engagements to 2,226 organic across the 49 November posts: 1.35×, against 1.34× in October. These six posts drew 629 of the 789, mostly from AAF Hall of Achievement inductees and guests reposting their own cut. A recommendation for the social team: send guests suggested repost copy on publish day.",
-  "data_vintage": "Dec 1 2026 full-month read (Nov 1-30 posts)",
-  "source_platform_and_window": "Organic: LinkedIn Pages via Supermetrics, per post, plus the page admin analytics table for the three posts after Nov 24 that the connector missed. Syndicated: the Reposts list on every November post, read in the LinkedIn page admin view on Dec 1 2026; ATM team members left out."
+  "commentary_as_published": "Reposts with the reposter's own words added 128 engagements to 823 organic across the 23 posts of Dec 1 to 14: 1.16×, against 1.35× for November. Five reposts by people outside ATM carried their own words, against 30 in November. A recommendation for the social team: send each guest ready repost copy on publish day.",
+  "data_vintage": "Dec 28 2026 read (Dec 1-14 posts)",
+  "source_platform_and_window": "Organic: LinkedIn Pages via Supermetrics, per post (daily pull of Dec 28). Syndicated: weekly Reposts reads of Dec 7 and 14 in the LinkedIn page admin view (data/reposts.csv); ATM team members, including the designer, left out. The Dec 21 read failed."
  },
  "s-sect": {
-  "section_headline": "259 executives featured since launch",
-  "card_title": "November appearances by sector",
-  "card_subtitle_as_published": "35 appearances, Nov 1–30.",
-  "commentary_as_published": "Brands lead, then media and ad tech. Publicis voices are still missing outside the Moment Awards posts, and pharma is absent.",
-  "data_vintage": "Dec 1 2026 full-month read (Nov 1-30 posts)",
-  "source_platform_and_window": "November LinkedIn post log (Supermetrics and the page admin list, Dec 1); sector assigned by hand; ATM Kitchen board series tags"
+  "section_headline": "265 executives featured since launch",
+  "card_title": "December appearances by sector",
+  "card_subtitle_as_published": "29 appearances, Dec 1–27.",
+  "commentary_as_published": "Media and brands lead, then ad tech. Agency holdcos had two appearances (dentsu, Initiative); Publicis and pharma voices are absent again.",
+  "data_vintage": "Dec 28 2026 report (Dec 1-27 window)",
+  "source_platform_and_window": "December LinkedIn and Instagram post log (Supermetrics, Dec 28); sector assigned by hand; ATM Kitchen board series tags (export of Dec 21)"
  }
 }

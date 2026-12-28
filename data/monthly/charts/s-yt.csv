@@ -1,5 +1,4 @@
 series,category,value
-Paid (ADVERTISING),Dec '25,0
 Paid (ADVERTISING),Jan '26,0
 Paid (ADVERTISING),Feb,0
 Paid (ADVERTISING),Mar,0
@@ -11,7 +10,7 @@ Paid (ADVERTISING),Aug,49954
 Paid (ADVERTISING),Sep,0
 Paid (ADVERTISING),Oct,0
 Paid (ADVERTISING),Nov,0
-Organic,Dec '25,68
+Paid (ADVERTISING),Dec (1–25),0
 Organic,Jan '26,111
 Organic,Feb,61
 Organic,Mar,116
@@ -23,3 +22,4 @@ Organic,Aug,5278
 Organic,Sep,4421
 Organic,Oct,3812
 Organic,Nov,3131
+Organic,Dec (1–25),2506
