@@ -153,6 +153,9 @@ Mail security scanners (Microsoft 365, Google and others) open every link in an 
 - At a glance, Site: flagged visits come out of "Newsletter and email" and the landing pages for the 30-day window, and a card reports them with the probable source. Video: they come out of each episode page's email visits for the month, and the lede says how many and the probable source.
 - The monthly close-out's site figures (data/monthly) report site sessions with and without flagged visits from December's close-out on. November's monthly tiles still include them.
 
+- Email visit length is retired (Dec 28 2026). The flag catches the big bursts, but single scanner visits slip under it, so the average length of email visits, and email visit counts, overstate readers. The Video section shows visit length only for social, search and direct visits, and shows email visits as counts (flagged and not flagged). Judge the newsletter on beehiiv verified clicks.
+- The scanner gauge, "Email visits per verified click" (At a glance, Newsletter): every email visit GA4 counts in the 30-day window, flagged or not, against beehiiv verified clicks on the sends in the same window. Near 1 means the visits are people; well above 1 means scanners, or other senders' email, are opening links.
+
 ## Mis-tag check (weekly)
 
 A Monday scheduled task on Matt's Mac uses Chrome, signed in to LinkedIn, to search last week's posts that mention "At The Moment" and also name a guest, company or series ATM featured. Where the tag points to the separate "At The Moment" page instead of ATM's page (105562357), it adds a row to `data/mistags.csv` (found, post_date, poster, post_url, about, tag_points_to, fix, status; status `open`, `fixed` or `not a mis-tag`). It also records the other page's follower count in `data/mistags_meta.json` (`checked`, `other_page.url`, `other_page.followers` as {date, count}). The Actions tab lists open rows. The task never comments on, reacts to or messages anyone.

@@ -85,8 +85,8 @@ async function load() {
 
     $('v-title').textContent = `Video on atm.media, ${M}`;
     $('v-lede').textContent = `Episode videos were played ${int(plays)} times in ${M}, and viewers watched ${wpct}% of each video on average. ` +
-      `${pct(fin, plays)}% of plays reached the end. ${pct(sE, sE + sO)}% of the visits that began on an episode page came from email links and lasted ${Math.round(avg('email'))} seconds on average; ` +
-      `visits from social, search and direct links lasted ${dur(avg('other'))}. Few visitors went on to another page: ${int(onward)} moves for ${int(views)} episode page views.` + autoNote;
+      `${pct(fin, plays)}% of plays reached the end. Visits that began on an episode page from social, search and direct links lasted ${dur(avg('other'))} on average. ` +
+      `Email visits are left out of visit length: most are mail security software opening links, not readers, so the newsletter is judged on beehiiv verified clicks. Few visitors went on to another page: ${int(onward)} moves for ${int(views)} episode page views.` + autoNote;
 
     $('v-tiles').innerHTML = [
       ['Episode plays', int(plays), `${ep.length} episode videos, Vimeo`],
@@ -142,9 +142,11 @@ async function load() {
 
     // arrivals
     $('v-arrive').innerHTML = '';
-    C.hbar('v-arrive', [{ label: `Email links (${int(sE)} visits)`, value: Math.round(avg('email')), src: 'Sessions that began on an episode page, from email links' },
-      { label: `Social, search, direct (${int(sO)})`, value: Math.round(avg('other')), src: 'Sessions that began on an episode page, from every other source' }],
-      { fmt: v => dur(v), labW: 280, rowH: 32, aria: `Average visit length by how visitors arrived, ${M}` });
+    // counts, not visit length: email visit length is mostly mail scanners, so it is no longer shown
+    C.hbar('v-arrive', [{ label: 'Email links, flagged as automated', value: autoN, src: 'Email visits the dashboard flags as mail scanners (data/ga4/email_flags.csv)' },
+      { label: 'Email links, not flagged', value: sE, src: 'Other email visits; many are still likely scanners below the flag threshold' },
+      { label: `Social, search, direct (${dur(avg('other'))} a visit)`, value: sO, src: 'Sessions that began on an episode page, from every other source' }],
+      { fmt: v => int(v), labW: 300, rowH: 32, aria: `Visits that began on an episode page, by how visitors arrived, ${M}` });
 
     // where visitors go next
     const titleOf = {}; pg.forEach(p => { if (p.video_id && vid[p.video_id]) titleOf[p.page] = vid[p.video_id].title; });

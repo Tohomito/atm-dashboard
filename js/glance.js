@@ -82,6 +82,7 @@ async function loadGA4() {
   const w30 = meta.window_30d || [];
   const auto = flagsAll.filter(r => w30.length === 2 && r.date >= w30[0] && r.date <= w30[1]);
   const autoN = auto.reduce((a, r) => a + (+r.sessions || 0), 0);
+  const emailAll30 = chn.filter(r => r.channel === 'Newsletter and email').reduce((a, r) => a + (+r.sessions || 0), 0);
   if (autoN) {
     const byPage = {}; auto.forEach(r => { byPage[r.landing_page] = (byPage[r.landing_page] || 0) + (+r.sessions || 0); });
     chn.forEach(r => { if (r.channel === 'Newsletter and email') r.sessions = String(Math.max(0, (+r.sessions || 0) - autoN)); });
@@ -90,7 +91,7 @@ async function loadGA4() {
     lp.sort((a, b) => b.sessions - a.sessions);
   }
   const notes = autoSrc.filter(r => w30.length === 2 && r.to >= w30[0] && r.from <= w30[1]);
-  Object.assign(GA4, { nr, chn, chnInt, lp, ev, meta, extOnly: useExt, ready: nr.length > 0 && chn.length > 0, auto30: autoN, autoNotes: notes });
+  Object.assign(GA4, { nr, chn, chnInt, lp, ev, meta, extOnly: useExt, ready: nr.length > 0 && chn.length > 0, auto30: autoN, autoNotes: notes, emailAll30 });
   if (GA4.ready) {
     const n = x => +x || 0;
     GA4.months = nr.map(r => ({ key: r.month, nu: n(r.new_users), ru: n(r.returning_users), partial: r.month === meta.partial_month }));
@@ -316,6 +317,11 @@ function measureCards(f, tiles, chan) {
     { ch: 'yt', all: true, k: 'YouTube subscribers gained', v: f.ytGain != null ? `${sign(f.ytGain)}${full(f.ytGain)}` : '—', p: f.ytGain != null ? `since ${mdy(f.ytFrom)} · ${full(f.ytTotal)} total` : `${full(f.ytTotal)} total; no reading at the start of this window`, now: f.ytGain, prev: f.all ? null : f.ytGainPrev, prevLabel, fmtB: full, n: 'All organic since the ad flight ended in August.' },
     ...(NL.ready ? [(() => { const w = nlWindow(f.from, f.AS_OF); return { ch: 'nl', all: false, k: 'Newsletter verified clicks', v: w && w.n ? full(w.ck) : '—', p: w && w.n ? `${period}, ${w.n} send${w.n > 1 ? 's' : ''}, beehiiv` : `${period}: no sends`, now: null, prev: null, n: w && w.rate != null ? `${w.rate.toFixed(2)}% of delivered email. Bot-filtered unique clickers.` : 'Bot-filtered unique clickers per send.' }; })()] : []),
     ...(NL.tests && NL.tests.length ? [subjectCard()] : []),
+    /* the scanner gauge: every email visit GA4 counts (flagged or not) against beehiiv's bot-filtered clicks in the same 30 days.
+       Near 1 means the visits are people; well above 1 means mail scanners (or other senders' email) are opening links. */
+    ...(NL.ready && GA4.ready && GA4.w.length === 2 ? [(() => { const w = nlWindow(GA4.w[0], GA4.w[1]), r = w && w.ck ? GA4.emailAll30 / w.ck : null;
+      return { ch: 'nl', all: false, k: 'Email visits per verified click', v: r != null ? r.toFixed(1) : '—', p: `${mdy(GA4.w[0])} to ${mdy(GA4.w[1])}, GA4 and beehiiv`, now: null, prev: null,
+        n: r != null ? `${full(GA4.emailAll30)} email visits to the site against ${full(w.ck)} verified clicks on ${w.n} send${w.n > 1 ? 's' : ''}. Near 1 means the visits are people; well above 1 means mail scanners are opening links. Email visits also include other senders' emails, so a burst raises it.` : 'No sends in the window.' }; })()] : []),
     { ch: 'nl', all: true, k: 'Newsletter verified-click rate', v: ctrNow != null ? ctrNow.toFixed(2) + '%' : '—', p: `${f.monthly}, monthly, share of delivered email`, now: ctrNow, prev: ctrWas, prevLabel: 'month before', fmtB: x => x.toFixed(2) + '%', n: 'Bot-filtered clicks; list size alone is inflated by imports.' },
     ...(GA4.ready ? [
       { ch: 'site', all: false, k: 'Site sessions, last 30 days', v: full(GA4.sess30), p: `to ${mdy(GA4.w[1])}, GA4${GA4.int30 ? ', internal left out' : ''}`, now: null, prev: null, n: (GA4.lp[0] ? `${GA4.lp[0].landing_page} alone drew ${full(+GA4.lp[0].sessions)}.` : '') + (GA4.int30 ? ` Plus ${full(GA4.int30)} internal sessions, counted separately.` : '') + (GA4.auto30 ? ` Email visits that look automated are left out.` : '') },
