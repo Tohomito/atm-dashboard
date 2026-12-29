@@ -156,3 +156,12 @@ Mail security scanners (Microsoft 365, Google and others) open every link in an 
 ## Mis-tag check (weekly)
 
 A Monday scheduled task on Matt's Mac uses Chrome, signed in to LinkedIn, to search last week's posts that mention "At The Moment" and also name a guest, company or series ATM featured. Where the tag points to the separate "At The Moment" page instead of ATM's page (105562357), it adds a row to `data/mistags.csv` (found, post_date, poster, post_url, about, tag_points_to, fix, status; status `open`, `fixed` or `not a mis-tag`). It also records the other page's follower count in `data/mistags_meta.json` (`checked`, `other_page.url`, `other_page.followers` as {date, count}). The Actions tab lists open rows. The task never comments on, reacts to or messages anyone.
+
+## Holiday and event weeks
+
+The section after the 12-month charts sets each week that moves engagement across the industry against the same weekdays in the four weeks before it: holidays (US, plus Easter for the UK and Europe), late-summer vacations, and big industry weeks (CES, Cannes Lions, Advertising Week New York). It shows LinkedIn impressions a day, LinkedIn posts a day and the typical post (so posting less can be told apart from people being away), the typical Instagram post, the typical day on the site, and the newsletter click rate. A week fills in by itself once it has passed.
+
+- `data/seasonal_weeks.csv` is the calendar, kept by hand: one row per week with dates, kind (holiday, summer, industry), what is typical with its source and year, and `atm_note` for anything ATM-specific that explains a week (a launch, automated email visits). Add next year's rows by the end of each year; take event dates from the organizer or `data/event_fit.csv`.
+- `data/ga4/daily.csv` is GA4 sessions by day, less email visits that look automated. The weekly GA4 refresh pulls the last 35 days (fields date,sessions) and runs `python3 -I tools/ga_daily.py <pull.csv>`, after `tools/email_flags.py --write`.
+- From December 2027, compare each week with the same week a year earlier as well. Supermetrics keeps only about a year of LinkedIn page history, so the repo's own daily files are the only record of earlier years.
+- Monthly and weekly write-ups that cover one of these weeks should say how much of a change is the season, using this section, before calling it a problem.
