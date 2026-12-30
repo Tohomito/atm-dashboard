@@ -37,6 +37,11 @@ async function load() {
   const box = $('seasons-tbl');
   if (!box) return;
   const [cal, liDaily, liPosts, igPosts, ga, sends] = await Promise.all(['seasonal_weeks.csv', 'sm/li_daily.csv', 'sm/li_posts.csv', 'sm/ig_posts.csv', 'ga4/daily.csv', 'newsletter/sends.csv'].map(get));
+  const smMeta = await fetch(`data/sm/meta.json?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  // posts LinkedIn lists but the per-post report has not returned yet: they count toward posts a day, with no impressions
+  const known = new Set(liPosts.map(p => p.post_id));
+  const waiting = (smMeta.li_waiting || []).filter(w => !known.has(w.post_id)).map(w => ({ date: w.created, post_id: w.post_id }));
+  const igThrough = smMeta.ig_through || '';
   if (!cal.length) { box.innerHTML = '<p class="dim">The calendar file is missing.</p>'; return; }
 
   // each source covers its own run of days; a window or its baseline outside that run counts as no data
@@ -66,10 +71,15 @@ async function load() {
     if (e >= a && covered(LI, a, e) && covered(LI, b0, b1)) {
       const ds = days(a, e);
       o.li = [mean(ds.map(d => LI[d])), mean(matched(LI, ds, mean))];
-      if (b0 >= firstLP && e <= lastLP) {
+      if (b0 >= firstLP) {
         const inW = liPosts.filter(p => p.date >= a && p.date <= e), inB = liPosts.filter(p => p.date >= b0 && p.date <= b1);
-        o.liPosts = [inW.length / ds.length, inB.length / BASE];
-        o.liPer = [median(inW.map(p => n(p.impressions))), median(inB.map(p => n(p.impressions)))]; o.liN = inW.length;
+        // while the per-post report lags, posts LinkedIn already lists (with their created dates) fill in posts a day
+        const wait = e > lastLP ? waiting.filter(p => p.date >= a && p.date <= e) : [];
+        if (e <= lastLP || wait.length || lastLP >= a) { o.liPosts = [(inW.length + wait.length) / ds.length, inB.length / BASE]; o.liWait = wait.length; o.liCount = inW.length + wait.length;
+          // LinkedIn dates a scheduled post by the day it was set up, so posts set up just before the week may go live in it
+          o.liProvisional = e > lastLP && waiting.some(p => p.date < a && p.date >= addDays(a, -3)); }
+        if (inW.length) { o.liPer = [median(inW.map(p => n(p.impressions))), median(inB.map(p => n(p.impressions)))]; o.liN = inW.length; }
+        else if (e > lastLP) o.liPerNote = `not in yet: LinkedIn's per-post report runs through ${fmtD(lastLP)}`;
       }
     }
     // Instagram: posts a day and the typical post's reach (no daily account figure to sum)
@@ -78,6 +88,7 @@ async function load() {
       const inW = IGP.filter(p => p.date >= a && p.date <= e), inB = IGP.filter(p => p.date >= b0 && p.date <= b1);
       if (inW.length) { o.igPer = [median(inW.map(p => n(p.reach))), median(inB.map(p => n(p.reach)))]; o.igN = inW.length; }
     }
+    if (!o.igPer && igThrough && igThrough < a && a > addDays(today, -30)) o.igNote = `not pulled since ${fmtD(igThrough)}: the Instagram connection in Supermetrics has expired`;
     // site: the typical day's sessions, less email visits that look automated; a median, so one send day doesn't swing it
     e = endOf(lastGA);
     if (e >= a && covered(GA, a, e) && covered(GA, b0, b1)) { const ds = days(a, e); o.ga = [median(ds.map(d => GA[d])), median(matched(GA, ds, median))]; }
@@ -96,11 +107,11 @@ async function load() {
   const cell = (pair, f) => pair ? `${chg(pair[0], pair[1])}<br><span class="dim">${f(pair[0])} vs ${f(pair[1])}</span>` : '<span class="dim">no data</span>';
   const perDay = x => x == null ? '—' : x < 10 ? x.toFixed(1) : int(x);
   const pc = x => x == null ? '—' : (x * 100).toFixed(1) + '%';
-  const nlCell = o => !o.nl ? '<span class="dim">no data</span>' : !o.nl.sends ? '<span class="dim">no sends</span>'
+  const nlCell = o => !o.nl ? '<span class="dim">no data</span>' : !o.nl.sends ? `<span class="dim">no sends${o.partial ? ' yet' : ''}</span>`
     : `${o.nl.rate[1] != null ? `${(o.nl.rate[0] * 100 - o.nl.rate[1] * 100 >= 0 ? '+' : '')}${(o.nl.rate[0] * 100 - o.nl.rate[1] * 100).toFixed(1)} pts` : ''}<br><span class="dim">${pc(o.nl.rate[0])} vs ${pc(o.nl.rate[1])}, ${o.nl.sends} send${o.nl.sends > 1 ? 's' : ''}</span>`;
   const head = '<tr><th>Week</th><th class="num">LinkedIn impressions a day</th><th class="num">LinkedIn posts a day</th><th class="num">Typical LinkedIn post</th><th class="num">Typical Instagram post (reach)</th><th class="num">Site sessions on a typical day</th><th class="num">Newsletter click rate</th></tr>';
   const rows = past.map(o => `<tr><td><b>${esc(o.w.name)} ${yr(o.w.start)}</b><br><span class="dim">${fmtR(o.w.start, o.w.end)}${o.partial ? `, through ${fmtD(o.end)} so far` : ''}</span>${o.w.atm_note ? `<br><span class="sub">${esc(o.w.atm_note)}</span>` : ''}</td>`
-    + `<td class="num">${cell(o.li, int)}</td><td class="num">${cell(o.liPosts, perDay)}</td><td class="num">${cell(o.liPer, int)}${o.liN != null ? `<br><span class="dim">${o.liN} post${o.liN === 1 ? '' : 's'}</span>` : ''}</td><td class="num">${cell(o.igPer, int)}${o.igN ? `<br><span class="dim">${o.igN} post${o.igN === 1 ? '' : 's'}</span>` : ''}</td><td class="num">${cell(o.ga, int)}</td><td class="num">${nlCell(o)}</td></tr>`).join('');
+    + `<td class="num">${cell(o.li, int)}</td><td class="num">${cell(o.liPosts, perDay)}${o.liWait ? `<br><span class="dim">${o.liWait} still waiting for figures</span>` : ''}${o.liProvisional ? `<br><span class="dim">provisional: posts scheduled ahead may count before the week</span>` : ''}</td><td class="num">${o.liPerNote && !o.liPer ? `<span class="dim">${esc(o.liPerNote)}</span>` : cell(o.liPer, int)}${o.liN != null ? `<br><span class="dim">${o.liN} post${o.liN === 1 ? '' : 's'}</span>` : ''}</td><td class="num">${o.igNote ? `<span class="dim">${esc(o.igNote)}</span>` : cell(o.igPer, int)}${o.igN ? `<br><span class="dim">${o.igN} post${o.igN === 1 ? '' : 's'}</span>` : ''}</td><td class="num">${cell(o.ga, int)}</td><td class="num">${nlCell(o)}</td></tr>`).join('');
   box.innerHTML = `<table>${head}${rows}</table>`;
 
   // the lede: the latest week, in words
@@ -110,6 +121,8 @@ async function load() {
     const li = pct(L.li), lp = pct(L.liPosts), per = pct(L.liPer);
     let s = `${L.w.name} ${yr(L.w.start)}${L.partial ? ' so far' : ''}: LinkedIn impressions ran ${Math.abs(li)}% ${li < 0 ? 'below' : 'above'} the four weeks before.`;
     if (lp != null && per != null) s += ` ATM posted ${Math.abs(lp)}% ${lp < 0 ? 'less' : 'more'} often, and the typical post drew ${Math.abs(per)}% ${per < 0 ? 'less' : 'more'}, so ${Math.abs(per) >= Math.abs(lp) ? 'most of the change is the audience, not the posting' : 'much of the change is how often ATM posted'}.`;
+    else if (L.liProvisional) s += ` LinkedIn shows ${L.liCount} post${L.liCount === 1 ? '' : 's'} in the week so far, against ${L.liPosts[1].toFixed(1)} a day in the four weeks before, but it dates scheduled posts by the day they were set up, so holiday posts scheduled ahead may sit in the days before. How much each post drew isn't in yet (LinkedIn's per-post report runs through ${fmtD(lastLP)}).`;
+    else if (lp != null) s += ` ATM posted ${Math.abs(lp)}% ${lp < 0 ? 'less' : 'more'} often than in the four weeks before. How much each post drew isn't in yet (LinkedIn's per-post report runs through ${fmtD(lastLP)}), so it can't yet say how much of the fall is posting less and how much is the audience.`;
     else if (L.partial && lastLP < L.w.start) s += ` Post-by-post figures aren't in yet (LinkedIn lists posts through ${fmtD(lastLP)}), so it can't yet say how much is posting less and how much is the audience.`;
     $('seasons-lede').textContent = s;
   }
