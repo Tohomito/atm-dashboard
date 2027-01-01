@@ -462,8 +462,8 @@ Promise.all([window.ATMDailyReady, window.ATMScoreReady]).then(async ([S, score]
   const v0 = x => x == null ? '' : x;
   // private Google Docs in the team's Drive folder; Claude opens them with the asker's own Google Drive connector
   const DATA_DOCS = [
-    'https://docs.google.com/document/d/12nnfvk8P1keC5_R5Q3wpz51LANgbAcPi-2QnfQ-sDHM/edit',
-    'https://docs.google.com/document/d/1YrBIlU28aKgepgQ8aOKYK8htEy2MWpewhGOS5XIqNsQ/edit',
+    'https://docs.google.com/document/d/19b5mw0tal_AnMhi9zDKHxubRfOBpTCxsYHe1gJGbj3U/edit',
+    'https://docs.google.com/document/d/1l_aBxfIJBxnhJhTatSo9tWnDVYldmPrjfhFm2yBJtS4/edit',
   ];
   $('ask-form').addEventListener('submit', e => {
     e.preventDefault();
