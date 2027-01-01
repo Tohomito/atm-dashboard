@@ -5,23 +5,23 @@ header.lede,"LinkedIn impressions fell from the July–August peak, but comments
 header.meta,"<span>Sources: Supermetrics (LinkedIn Pages, Instagram Insights, YouTube, GA4) · beehiiv · LinkedIn admin, Instagram dashboard and YouTube Studio read directly (Sep 29) · monday.com, Teams live links. Measurement only; no financial figures.</span>"
 A.eyebrow,A · December at a glance
 A.headline,The headline numbers
-A.lede,"December to date, Dec 1–27, 2026, against the same days of November. LinkedIn, YouTube and GA4 via Supermetrics and the newsletter from beehiiv, pulled Dec 28; YouTube has reported only to Dec 25. Instagram comes from the daily pull of Dec 21, because the Instagram connection expired after Dec 20. The full month closes out on Jan 1."
+A.lede,"Full month, Dec 1–31, 2026, against November. LinkedIn, YouTube and GA4 via Supermetrics and the newsletter from beehiiv, pulled Jan 1. YouTube has reported only to Dec 29, so it runs Dec 1–29 against Nov 1–29 until a re-pull after Jan 3. Instagram stays at the daily pull of Dec 21: the Instagram connection in Supermetrics expired after Dec 20. Site sessions leave out email visits that look automated."
 B.eyebrow,B · The last 12 months
 B.headline,Where December sits in the year
-B.lede,"December is month to date (Dec 1–27; YouTube Dec 1–25; Instagram pending). Oct and Nov are full months from Supermetrics and beehiiv; earlier months from the platforms' own reports (LinkedIn organic, site sessions from GA4)."
+B.lede,December is the full month except YouTube (Dec 1–29) and Instagram (pending). Earlier months keep the figures published at their own close-out.
 B.legend1,"<span style=""--c:var(--muted)"">Paid (ADVERTISING)</span><span style=""--c:var(--s1)"">Organic</span>"
 C.eyebrow,C · Syndication
-C.headline,"Reposts with the reposter's own words lifted early-December engagement by 16%, down from 35% in November"
-C.lede,"LinkedIn reposts with the reposter's own words on posts from Dec 1 to 14, from the weekly repost reads of Dec 7 and 14 (the Dec 21 read failed, so posts after Dec 14 are not read yet). Engagement = reactions + comments + reposts on the reposter's post. Impressions on reposters' posts are not visible to ATM. Team members' reposts are left out."
+C.headline,"Reposts with the reposter's own words lifted December engagement by 19%, down from 35% in November"
+C.lede,"LinkedIn reposts with the reposter's own words on all 52 December posts, read Jan 1 in the page admin view. Engagement = reactions + comments + reposts on the reposter's post. Impressions on reposters' posts are not visible to ATM. Team members' reposts are left out."
 C.legend1,"<span style=""--c:var(--s1)"">ATM post (organic)</span><span style=""--c:var(--s2)"">Reposts with commentary (syndicated)</span>"
 D.eyebrow,D · Executive appearance tally
-D.headline,265 executives featured since launch
-D.lede,"All-time count from monday.com and the post log: 368 appearances by 265 executives (name variants merged). December to date: 24 executives across 29 appearances, 6 of them new to ATM (Rita Ferro, Stephen Kennedy, Joe Marchese, Marika Anthony-Shaw, Matt Fleckenstein and Hasan Minhaj)."
+D.headline,"265 executives featured since launch, 27 of them in December"
+D.lede,"All-time count from monday.com and the post log: 372 appearances by 265 executives (name variants merged). December: 27 executives across 33 appearances, 6 of them new to ATM (Rita Ferro, Stephen Kennedy, Joe Marchese, Marika Anthony-Shaw, Matt Fleckenstein and Hasan Minhaj)."
 D.card1.title,Flags for the team
 E.eyebrow,E · What worked
 E.headline,"Top posts, and the likely why"
 E.lede,"Reads are hypotheses. Per-post reads, syndication and the executive tally are in the December tracker rows and the deck."
-E.note1,"Most syndicated post of the month so far: dentsu reposted Chrissie Hanson's Moment Maker cut with its own words and drew 68 engagements, against 28 on ATM's post."
+E.note1,"Most syndicated post of the month: Matt Fleckenstein reposted his Genius Sports cut with his own words and drew 48 engagements, more than four times the 11 on ATM's post."
 audit.eyebrow,"Baseline · September internal audience audit (kept for reference; financial items removed) · beehiiv, LinkedIn, Instagram, YouTube, atm.media, Search Console · pulled September 2026 · v5, every source live"
 audit.headline,September baseline: ATM wins the open. It loses the follow-through.
 audit.lede,"The audience is senior and opens above every trade-media benchmark. Then almost nothing happens next: clicks, sign-ups, search and organic growth all sit below par, because 98% of the active list was imported and under 2% was earned by the content. The Optin cohort makes the open rate look better and the click rate worse; YouTube's 200K views were 90% paid; Google sends ~150 clicks a month, all of them brand searches. Every one of those is fixable without a clickbait headline, and most of the fixes are plumbing."
